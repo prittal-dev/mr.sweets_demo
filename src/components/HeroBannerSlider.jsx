@@ -8,25 +8,25 @@ const TRANSITION_MS = 600;
 const banners = [
   {
     id: 1,
-    image: '/banner-1.webp',
+    image: '/banners/banner-1.webp',
     title: 'Daily Rolls Wafer Roll',
     alt: 'Daily Rolls Chocolate Flavoured Crispy Wafer Roll 50% Extra Free'
   },
   {
     id: 2,
-    image: '/banner-2.webp',
+    image: '/banners/banner-2.webp',
     title: 'Dairy Cone Choco Cone',
     alt: 'Dairy Cone Milky Choco Wafer Cone Filled with Velvet Cream'
   },
   {
     id: 3,
-    image: '/banner-3.webp',
+    image: '/banners/banner-3.webp',
     title: 'Swiss Chocolate Cream Filled Wafer',
     alt: 'Swiss Crispy Wafer with Creamy Chocolate Filling'
   },
   {
     id: 4,
-    image: '/banner-4.webp',
+    image: '/banners/banner-4.webp',
     title: 'Nuty Max Chocolate Wafer Caramel Bar & Nuts',
     alt: 'Nuty Max Chocolate Wafer with Rich Caramel Bar and Roasted Nuts'
   }

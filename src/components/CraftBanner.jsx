@@ -90,7 +90,7 @@ export default function CraftBanner({ onSelectCategory, selectedCategory = 'all'
     },
     {
       id: 'chocolate-waffer',
-      label: 'CHOCOLATE WAFFERS',
+      label: 'CHOCOLATE COATED WAFFERS',
       icon: (
         <svg
           viewBox="0 0 100 100"

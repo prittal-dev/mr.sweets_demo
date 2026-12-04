@@ -28,7 +28,7 @@ export default function WholesaleB2B({ onDownloadCatalog, onRequestB2BQuote }) {
       highlights: ['Swiss-Grade Refiners', 'Precision Thermal Sensors', 'Automated Flow Rate Control'],
       mediaType: 'video',
       videoSrc: '/chocolate_factory.mp4',
-      fallbackImage: '/romeo cone jar.webp'
+      fallbackImage: '/products/cones/romeo-cone-jar/romeo cone jar.webp'
     },
     {
       step: '02',
@@ -39,7 +39,7 @@ export default function WholesaleB2B({ onDownloadCatalog, onRequestB2BQuote }) {
       desc: 'High-capacity automated baking plates produce golden, ultra-crispy wafer sheets. Liquid hazelnut and rich chocolate creams are injected in micro-dosed layers under strict humidity locks.',
       highlights: ['Gas-Fired Baking Plates', 'Micro-Dose Cream Injection', 'Real-Time Sheet Crispness Check'],
       mediaType: 'image',
-      image: '/brawo box 5.webp'
+      image: '/products/caramel-waffers/brawo-5-box/brawo box 5.webp'
     },
     {
       step: '03',
@@ -50,7 +50,7 @@ export default function WholesaleB2B({ onDownloadCatalog, onRequestB2BQuote }) {
       desc: 'All wrappers, snap-lid tubs, and foil pouches are sealed in dust-free HEPA-filtered cleanrooms. Touchless automated wrappers seal out humidity, locking in freshness and crunch for 12+ months.',
       highlights: ['HEPA Air Filtration (Class 100k)', 'Multi-Barrier Aluminum Foils', 'Tamper-Evident Snap-Lid Tubs'],
       mediaType: 'image',
-      image: '/nuty max plastic container.webp'
+      image: '/products/caramel-waffers/nuty-max-plastic-container/nuty max plastic container.webp'
     },
     {
       step: '04',
@@ -58,18 +58,17 @@ export default function WholesaleB2B({ onDownloadCatalog, onRequestB2BQuote }) {
       tag: 'STORAGE & LOGISTICS HUB',
       badge: 'Cold-Chain Dispatch',
       icon: Warehouse,
-      desc: 'Finished master boxes are stored in an 18°C temperature and 50% relative humidity controlled warehouse before being dispatched via temperature-regulated logistics across 50,000+ retail partners.',
+      desc: 'Finished master boxes are stored in an 18°C temperature and 50% relative humidity controlled warehouse before being dispatched via temperature-regulated logistics across Pan-India retail partners.',
       highlights: ['18°C / 50% RH Controlled Hub', 'Automated Robot Palletizing', 'Real-Time QR Batch Tracking'],
       mediaType: 'image',
-      image: '/super heros box red.webp'
+      image: '/products/surprise-eggs/super-heroes-box/super heros box red.webp'
     }
   ];
 
   const plantStats = [
     { label: 'Cleanroom Facility', value: '100,000+ Sq. Ft.', sub: 'HEPA Air Filtered' },
     { label: 'Daily Output Capacity', value: '50+ Tons', sub: 'High-Capacity Lines' },
-    { label: 'Automated Efficiency', value: '100%', sub: 'Zero-Touch Conching' },
-    { label: 'Retail Outlets Supplied', value: '50,000+', sub: 'Pan-India Distribution' }
+    { label: 'Automated Efficiency', value: '100%', sub: 'Zero-Touch Conching' }
   ];
 
   return (
@@ -93,12 +92,12 @@ export default function WholesaleB2B({ onDownloadCatalog, onRequestB2BQuote }) {
           </h2>
 
           <p className="text-xs sm:text-base text-gray-600 font-normal leading-relaxed max-w-3xl mx-auto">
-            From automated Swiss-grade thermal conching to sterile HEPA-filtered cleanrooms, our manufacturing plant combines modern technology, strict hygiene standards, and climate-controlled storage to supply over 50,000+ retail partners.
+            From automated Swiss-grade thermal conching to sterile HEPA-filtered cleanrooms, our manufacturing plant combines modern technology, strict hygiene standards, and climate-controlled storage to supply retail partners nationwide.
           </p>
         </div>
 
         {/* STATS STRIP */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 mb-16 sm:mb-24">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6 mb-16 sm:mb-24">
           {plantStats.map((st, i) => (
             <motion.div
               key={st.label}

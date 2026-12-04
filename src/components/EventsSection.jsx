@@ -26,7 +26,7 @@ export default function EventsSection({ onOpenInquire }) {
       value: '200+',
       color: 'text-cyan-400',
       label: 'Cities Network',
-      sub: '50,000+ Retail Outlets'
+      sub: 'Pan-India Distribution'
     },
     {
       value: 'Pan-India',

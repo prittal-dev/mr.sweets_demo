@@ -11,8 +11,8 @@ const FILTER_TABS = [
   { id: 'waffer-sticks', label: 'WAFFER STICKS' },
   { id: 'cones', label: 'CONES' },
   { id: 'surprise-eggs', label: 'SURPRISE EGGS' },
-  { id: 'chocolate-waffer', label: 'CHOCOLATE WAFFERS' },
-  { id: 'caramel-waffers', label: 'CARAMEL WAFFERS' },
+  { id: 'chocolate-waffer', label: 'CHOCOLATE COATED WAFFERS' },
+  { id: 'caramel-waffers', label: 'CARAMEL + CHOCOLATE COATED WAFFERS' },
   { id: 'chewing-gum', label: 'CHEWING GUM' },
   { id: 'candies-toffee', label: 'CANDIES & TOFFEE' },
   { id: 'jellies', label: 'JELLIES' },
@@ -70,9 +70,7 @@ export default function IconicCatalog({
     // 1. Category Filter
     let matchesCategory = true;
     if (activeFilter !== 'all') {
-      if (activeFilter === 'chocolate-waffer') {
-        matchesCategory = product.categorySlug === 'chocolate-waffer' || product.categorySlug === 'caramel-waffers';
-      } else if (activeFilter === 'candies-toffee') {
+      if (activeFilter === 'candies-toffee') {
         matchesCategory = product.categorySlug === 'candies-toffee' || product.id === 'jl-56';
       } else {
         matchesCategory = product.categorySlug === activeFilter;
@@ -216,9 +214,9 @@ export default function IconicCatalog({
                   className="group relative rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden border border-amber-900/10 bg-white shadow-xs sm:shadow-soft hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between cursor-pointer"
                 >
                   {/* Top Image Container with responsive mobile height */}
-                  <div className={`relative ${bgTint} w-full h-[120px] xs:h-[135px] sm:h-[165px] md:h-[190px] p-2 sm:p-3 flex flex-col justify-between border-b border-amber-900/5 transition-colors overflow-hidden`}>
+                  <div className={`relative ${bgTint} w-full h-[135px] xs:h-[150px] sm:h-[180px] md:h-[205px] border-b border-amber-900/5 transition-colors overflow-hidden`}>
                     {/* Top Row: Category Badge & Green Vegetarian Icon */}
-                    <div className="flex items-center justify-between gap-1 z-10">
+                    <div className="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 sm:right-3 flex items-center justify-between gap-1 z-10 pointer-events-none">
                       {/* Product Category Badge */}
                       <span className="bg-white/95 backdrop-blur-xs text-[#18110F] text-[8px] xs:text-[9px] sm:text-[10px] font-outfit font-extrabold uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-2xs border border-black/5 truncate max-w-[95px] xs:max-w-[120px] sm:max-w-[140px]">
                         {p.category}
@@ -233,14 +231,14 @@ export default function IconicCatalog({
                       </div>
                     </div>
 
-                    {/* Centered Product Image (or Blank if none) */}
-                    <div className="relative w-full h-full flex items-center justify-center my-auto">
+                    {/* Full-bleed Product Image (or Blank if none) */}
+                    <div className="relative w-full h-full flex items-center justify-center">
                       {cardImage ? (
                         <img
                           key={cardImage}
                           src={getProductImage(cardImage)}
                           alt={p.name}
-                          className="max-h-[85px] xs:max-h-[100px] sm:max-h-[125px] md:max-h-[145px] max-w-[85%] object-contain filter drop-shadow-sm group-hover:scale-105 transition-transform duration-300 select-none animate-fadeIn"
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300 select-none animate-fadeIn"
                           onError={(e) => handleImageError(e, cardImage)}
                           loading="lazy"
                           decoding="async"
@@ -251,7 +249,7 @@ export default function IconicCatalog({
                     </div>
 
                     {/* Quick View Hover Indicator */}
-                    <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                    <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none z-20">
                       <span className="bg-white/95 backdrop-blur-md text-[#18110F] text-[9.5px] sm:text-[10.5px] font-outfit font-black px-2.5 sm:px-3 py-1 rounded-full shadow-md flex items-center gap-1.5">
                         <Eye className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#8B001D]" />
                         <span>View Details</span>

@@ -6,7 +6,6 @@ export default function MarqueeBanner({ theme = 'dark' }) {
     'SWISS-GRADE CONCHING',
     'PURE DELIGHT',
     'AIRTIGHT CRISP SEALED',
-    '50,000+ OUTLETS',
     'FSSAI LICENSED PLANT',
     '100% PURE VEGETARIAN',
     'ZERO ANIMAL GELATIN',

@@ -10,8 +10,8 @@ const heroFeaturedProducts = [
     category: 'WAFFER STICKS',
     tag: '★ FLAGSHIP SELECTION',
     badge: 'Wholesale Available',
-    image: '/daily roll red.webp',
-    backupImage: '/daily roll blue.webp'
+    image: '/products/waffer-sticks/dairy-roll-red/daily roll red.webp',
+    backupImage: '/products/waffer-sticks/dairy-roll-blue/daily roll blue.webp'
   },
   {
     id: 'romeo-cone',
@@ -19,8 +19,8 @@ const heroFeaturedProducts = [
     category: 'CRISPY WAFER CONES',
     tag: '★ BESTSELLER CONE',
     badge: 'Wholesale Available',
-    image: '/romeo cone jar.webp',
-    backupImage: '/dairy cone jar.webp'
+    image: '/products/cones/romeo-cone-jar/romeo cone jar.webp',
+    backupImage: '/products/cones/dairy-cone-jar/dairy cone jar.webp'
   },
   {
     id: 'nutymax',
@@ -28,8 +28,8 @@ const heroFeaturedProducts = [
     category: 'CHOCOLATE SPECIALTIES',
     tag: '★ CRUNCHY NUTS',
     badge: 'Wholesale Available',
-    image: '/nuty max 10.webp',
-    backupImage: '/nuty max.webp'
+    image: '/products/caramel-waffers/nuty-max-10/nuty max 10.webp',
+    backupImage: '/products/caramel-waffers/nuty-max-5-box/nuty max.webp'
   },
   {
     id: 'brawo-rolls',
@@ -37,8 +37,8 @@ const heroFeaturedProducts = [
     category: 'CONFECTIONERY BOX',
     tag: '★ SWISS CREAM FILLED',
     badge: 'Wholesale Available',
-    image: '/brawo box 5.webp',
-    backupImage: '/brawo plastic container.webp'
+    image: '/products/caramel-waffers/brawo-5-box/brawo box 5.webp',
+    backupImage: '/products/caramel-waffers/brawo-plastic-container/brawo plastic container.webp'
   },
   {
     id: 'gold-coin',
@@ -46,8 +46,8 @@ const heroFeaturedProducts = [
     category: 'ROYAL CHOCOLATE',
     tag: '★ PREMIUM SELECTION',
     badge: 'Wholesale Available',
-    image: '/gold coin jar.webp',
-    backupImage: '/gold coin handbag plastic container.webp'
+    image: '/products/candies-toffee/gold-coin-jar/gold coin jar.webp',
+    backupImage: '/products/candies-toffee/gold-coin-handbag-container/gold coin handbag plastic container.webp'
   },
   {
     id: 'mr-joe',
@@ -55,8 +55,8 @@ const heroFeaturedProducts = [
     category: 'SURPRISE EGGS',
     tag: '★ TOYS & TREATS',
     badge: 'Wholesale Available',
-    image: '/mr joe jar.webp',
-    backupImage: '/mr joe box.webp'
+    image: '/products/surprise-eggs/mr-joe-jar/mr joe jar.webp',
+    backupImage: '/products/surprise-eggs/mr-joe-box/mr joe box.webp'
   },
   {
     id: 'swiss-waffer',
@@ -64,8 +64,8 @@ const heroFeaturedProducts = [
     category: 'CREAM WAFFER',
     tag: '★ SWISS CREAM',
     badge: 'Wholesale Available',
-    image: '/swiss chocolate.webp',
-    backupImage: '/swiss strawberry.webp'
+    image: '/products/cream-waffer/swiss-waffer-chocolate/swiss chocolate.webp',
+    backupImage: '/products/cream-waffer/swiss-waffer-strawberry/swiss strawberry.webp'
   }
 ];
 
@@ -224,11 +224,8 @@ export default function Hero({ onExploreCatalog, onAboutClick, onRequestQuote })
                 </div>
               </div>
 
-              {/* Center: Product Image on Cream Pedestal with Smooth Animated Transition */}
-              <div className="relative w-full h-[120px] sm:h-[190px] md:h-[240px] flex items-center justify-center my-1 sm:my-2 overflow-hidden">
-                {/* Subtle Ambient Sunburst Glow */}
-                <div className="absolute w-28 h-28 sm:w-44 sm:h-44 md:w-56 md:h-56 rounded-full bg-[radial-gradient(circle,rgba(255,199,44,0.22)_0%,rgba(255,253,249,0)_70%)] blur-lg sm:blur-xl pointer-events-none" />
-
+              {/* Center: Full-bleed Product Image Container with Smooth Animated Transition */}
+              <div className="relative w-full h-[165px] sm:h-[220px] md:h-[260px] rounded-xl sm:rounded-2xl bg-[#FAF4EB]/60 border border-amber-900/10 flex items-center justify-center my-1.5 sm:my-2.5 overflow-hidden">
                 {/* Left/Right Subtle Navigation Arrows (visible on hover) */}
                 <button
                   type="button"
@@ -236,7 +233,7 @@ export default function Hero({ onExploreCatalog, onAboutClick, onRequestQuote })
                     e.stopPropagation();
                     prevProduct();
                   }}
-                  className="absolute left-1 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 shadow-md border border-amber-900/10 flex items-center justify-center text-amber-950 opacity-0 group-hover:opacity-100 hover:scale-110 active:scale-95 transition-all cursor-pointer"
+                  className="absolute left-2 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 shadow-md border border-amber-900/10 flex items-center justify-center text-amber-950 opacity-0 group-hover:opacity-100 hover:scale-110 active:scale-95 transition-all cursor-pointer"
                   aria-label="Previous Product"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -248,23 +245,23 @@ export default function Hero({ onExploreCatalog, onAboutClick, onRequestQuote })
                     e.stopPropagation();
                     nextProduct();
                   }}
-                  className="absolute right-1 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 shadow-md border border-amber-900/10 flex items-center justify-center text-amber-950 opacity-0 group-hover:opacity-100 hover:scale-110 active:scale-95 transition-all cursor-pointer"
+                  className="absolute right-2 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 shadow-md border border-amber-900/10 flex items-center justify-center text-amber-950 opacity-0 group-hover:opacity-100 hover:scale-110 active:scale-95 transition-all cursor-pointer"
                   aria-label="Next Product"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
 
-                {/* Product Image Animation with smooth crossfade and gentle bounce */}
+                {/* Product Image Animation with smooth crossfade */}
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={currentProduct.id}
-                    initial={{ opacity: 0, scale: 0.88, y: 8 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.88, y: -8 }}
+                    initial={{ opacity: 0, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
                     transition={{ duration: 0.32, ease: 'easeInOut' }}
                     src={getProductImage(currentProduct.image)}
                     alt={currentProduct.title}
-                    className="max-h-[105px] sm:max-h-[175px] md:max-h-[220px] w-auto max-w-[90%] object-contain drop-shadow-[0_10px_20px_rgba(24,17,15,0.14)] select-none group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover object-center select-none group-hover:scale-105 transition-transform duration-300"
                     decoding="async"
                     onError={(e) => {
                       if (!e.currentTarget.dataset.triedBackup && currentProduct.backupImage) {

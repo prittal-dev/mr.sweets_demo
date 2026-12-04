@@ -93,7 +93,7 @@ export default function StatCardsSection({ onOpenInquire }) {
             </div>
           </motion.div>
 
-          {/* CARD 2: 500+ Distributors */}
+          {/* CARD 2: 250+ Distributors */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -115,7 +115,7 @@ export default function StatCardsSection({ onOpenInquire }) {
 
               {/* Heading: Numbers */}
               <h3 className="text-xl sm:text-2xl md:text-3xl font-outfit font-black text-white tracking-tight mb-1">
-                500+ Distributors
+                250+ Distributors
               </h3>
 
               {/* Description */}
