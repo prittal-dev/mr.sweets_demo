@@ -7,7 +7,13 @@ export default defineConfig({
   server: {
     host: true,
     port: 3000,
-    open: false
+    open: false,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:5055',
+        changeOrigin: true
+      }
+    }
   },
   build: {
     // Split vendor libraries into separate cacheable chunks

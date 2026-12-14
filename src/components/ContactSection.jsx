@@ -129,7 +129,7 @@ export default function ContactSection({ onNavigate }) {
                   </div>
                   <div>
                     <span className="text-[9.5px] sm:text-[11px] font-bold text-gray-500 uppercase tracking-wider block mb-0.5">
-                      Factory &amp; Corporate Address
+                      Company Direct Sales Office
                     </span>
                     <p className="text-xs sm:text-sm text-[#18110F] font-bold leading-snug">
                       130, Library Road, Azad Market,<br />

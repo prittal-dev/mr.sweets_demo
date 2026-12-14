@@ -1,0 +1,91 @@
+{
+  "vendors": [
+    {
+      "id": "VND-538696",
+      "phone": "7678511710",
+      "shopName": "adhyan",
+      "ownerName": "rakesh",
+      "area": "Ghaziabad",
+      "address": "dhaziabad uttar pradesh ",
+      "pincode": "110078",
+      "gstin": "",
+      "verified": true,
+      "createdAt": "2026-12-14T12:03:56.908Z",
+      "updatedAt": "2026-12-14T12:44:42.005Z"
+    },
+    {
+      "id": "VND-FA895C",
+      "phone": "9876543210",
+      "shopName": "",
+      "ownerName": "",
+      "area": "Shahdara",
+      "address": "",
+      "pincode": "",
+      "gstin": "",
+      "verified": true,
+      "createdAt": "2026-12-14T12:14:20.993Z"
+    }
+  ],
+  "otps": {},
+  "orders": [
+    {
+      "id": "MRS-460997",
+      "vendor": {
+        "id": "VND-FA895C",
+        "phone": "9876543210",
+        "shopName": "Test Mart",
+        "ownerName": "",
+        "area": "Shahdara",
+        "address": "Main Rd Shahdara",
+        "pincode": "",
+        "gstin": "",
+        "verified": true,
+        "createdAt": "2026-12-14T12:14:20.993Z"
+      },
+      "items": [
+        {
+          "id": "se-23",
+          "name": "Mr. Joe Jar",
+          "qty": 5,
+          "unitPrice": 235
+        }
+      ],
+      "boxCount": 5,
+      "subtotal": 1175,
+      "deliveryFee": 70,
+      "totalAmount": 1245,
+      "paymentMethod": "COD",
+      "paymentStatus": "PENDING",
+      "paymentMeta": {},
+      "delivery": {
+        "partner": "Porter Business API",
+        "trackingId": "PTR-787450",
+        "pickupHub": "Mandoli Industrial Area, Delhi - 110093",
+        "dropArea": "Shahdara",
+        "vehicleType": "2-Wheeler (Up to 20 kg)",
+        "estimatedPartnerCost": 90,
+        "status": "PACKED_AT_MANDOLI",
+        "driverName": "Ramesh Kumar (Porter)",
+        "driverPhone": "+91 98110 45678",
+        "vehicleNumber": "DL-1L-AB-4321",
+        "trackingUrl": null
+      },
+      "timeline": [
+        {
+          "status": "ORDER_PLACED",
+          "label": "Order Placed",
+          "note": "Received at Mandoli Hub (5 boxes, ₹1,245)",
+          "timestamp": "2026-12-14T12:14:20.997Z"
+        },
+        {
+          "status": "PACKED_AT_MANDOLI",
+          "label": "Packed at Mandoli Warehouse",
+          "note": "Packed at Mandoli Warehouse (Ramesh Kumar (Porter))",
+          "timestamp": "2026-12-14T12:14:21.102Z"
+        }
+      ],
+      "createdAt": "2026-12-14T12:14:20.997Z",
+      "updatedAt": "2026-12-14T12:14:21.102Z"
+    }
+  ]
+}

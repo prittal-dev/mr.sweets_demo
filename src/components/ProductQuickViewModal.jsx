@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { 
   X, Mail, ShieldCheck, 
-  MessageCircle, CheckCircle2, Package, Tag
+  MessageCircle, CheckCircle2, Package, Tag, ShoppingBag
 } from 'lucide-react';
 import { getProductImage, handleImageError } from '../utils/imageUrl';
 import { lockBodyScroll, unlockBodyScroll } from '../utils/scrollLock';
 
-export default function ProductQuickViewModal({ product, onClose, onOpenInquire }) {
+export default function ProductQuickViewModal({ product, onClose, onOpenInquire, onAddToCart }) {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const getInitialFlavor = (p) => {
     if (!p) return '';
@@ -227,8 +227,26 @@ export default function ProductQuickViewModal({ product, onClose, onOpenInquire 
                 </div>
               </div>
 
-              {/* Bottom Actions: Inquire Wholesale & WhatsApp */}
+              {/* Bottom Actions: Add Box to Bag, Inquire Wholesale & WhatsApp */}
               <div className="pt-3 border-t border-gray-100 flex flex-col sm:flex-row gap-2.5">
+                <button
+                  onClick={() => {
+                    const cartItemId = selectedFlavor ? `${product.id}__${selectedFlavor}` : product.id;
+                    const itemPayload = {
+                      ...product,
+                      id: cartItemId,
+                      image: (product.flavorImages && selectedFlavor && product.flavorImages[selectedFlavor]) || product.image,
+                      selectedFlavor: selectedFlavor || undefined,
+                      name: selectedFlavor ? `${product.name} (${selectedFlavor})` : product.name
+                    };
+                    if (onAddToCart) onAddToCart(itemPayload);
+                    onClose();
+                  }}
+                  className="flex-1 py-3 px-4 rounded-full text-xs font-outfit font-black uppercase tracking-wider transition-all bg-[#8B001D] hover:bg-[#720617] text-white shadow-md active:scale-98 cursor-pointer flex items-center justify-center gap-2"
+                >
+                  <ShoppingBag className="w-4 h-4 text-amber-300" />
+                  <span>Add Box (₹{product.boxMrp || product.kcPrice || 150})</span>
+                </button>
                 <button
                   onClick={() => {
                     onClose();
@@ -237,7 +255,7 @@ export default function ProductQuickViewModal({ product, onClose, onOpenInquire 
                       : product;
                     if (onOpenInquire) onOpenInquire(inquiryProduct);
                   }}
-                  className="flex-1 py-3 px-5 rounded-full text-xs font-outfit font-black uppercase tracking-wider transition-all bg-[#8B001D] hover:bg-[#720617] text-white shadow-md active:scale-98 cursor-pointer flex items-center justify-center gap-2"
+                  className="py-3 px-4 rounded-full text-xs font-outfit font-black uppercase tracking-wider transition-all bg-[#FAF4EB] hover:bg-[#F2E6D5] text-[#8B001D] border border-amber-900/15 active:scale-98 cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <Mail className="w-4 h-4 text-amber-200" />
                   <span>Inquire Wholesale</span>

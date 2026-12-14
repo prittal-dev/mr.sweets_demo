@@ -6,7 +6,7 @@ import { getProductImage, handleImageError } from '../utils/imageUrl';
 const heroFeaturedProducts = [
   {
     id: 'daily-rolls',
-    title: 'Dairy Roll (Blue, Red, Dark)',
+    title: 'Daily Rolls (Blue, Red, Dark)',
     category: 'WAFFER STICKS',
     tag: '★ FLAGSHIP SELECTION',
     badge: 'Wholesale Available',

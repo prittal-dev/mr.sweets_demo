@@ -6,7 +6,7 @@ export default function TestimonialsSection() {
     {
       id: 1,
       quote:
-        'Romeo Choco Cones and Dairy Roll are top sellers in our wholesale network. Retailers in Rohtak reorder every single week because the crunch and chocolate quality beat every competitor.',
+        'Romeo Choco Cones and Daily Rolls are top sellers in our wholesale network. Retailers in Rohtak reorder every single week because the crunch and chocolate quality beat every competitor.',
       name: 'Ansh Budhiraja',
       designation: 'FMCG Distributor',
       location: 'Rohtak (Haryana)',

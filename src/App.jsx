@@ -16,6 +16,10 @@ import ContactSection from './components/ContactSection';
 import ProductQuickViewModal from './components/ProductQuickViewModal';
 import LeadGenModal from './components/LeadGenModal';
 import CartDrawer from './components/CartDrawer';
+import VendorAuthModal from './components/VendorAuthModal';
+import OrdersPage from './components/OrdersPage';
+import MobileBottomNav from './components/MobileBottomNav';
+import { getSavedVendorSession } from './utils/wholesaleApi';
 import Footer from './components/Footer';
 import NotFoundPage from './components/NotFoundPage';
 import StatCardsSection from './components/StatCardsSection';
@@ -34,7 +38,7 @@ const sectionIdMap = {
 const getPageFromUrl = () => {
   const path = window.location.pathname.replace(/^\//, '').toLowerCase();
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
-  const validPages = ['about', 'products', 'events', 'contact'];
+  const validPages = ['about', 'products', 'events', 'contact', 'orders'];
   if (path === '404' || hash === '404') return '404';
   if (validPages.includes(path)) return path;
   if (validPages.includes(hash)) return hash;
@@ -156,9 +160,14 @@ export default function App() {
   const [leadModalTab, setLeadModalTab] = useState('product'); // 'product' | 'wholesale' | 'giftbox'
   const [prefilledProduct, setPrefilledProduct] = useState(null);
 
+  // Vendor App Auth State
+  const [vendor, setVendor] = useState(() => getSavedVendorSession()?.vendor || null);
+  const [isVendorAuthOpen, setIsVendorAuthOpen] = useState(false);
+
   // Lock background body scroll whenever any modal is open & pause Lenis
   React.useEffect(() => {
-    const isAnyModalOpen = isLeadModalOpen || isCartOpen || !!quickViewProduct;
+    const isAnyModalOpen =
+      isLeadModalOpen || isCartOpen || !!quickViewProduct || isVendorAuthOpen;
     if (lenisRef.current) {
       if (isAnyModalOpen) {
         lenisRef.current.stop();
@@ -175,10 +184,10 @@ export default function App() {
         }
       };
     }
-  }, [isLeadModalOpen, isCartOpen, quickViewProduct]);
+  }, [isLeadModalOpen, isCartOpen, quickViewProduct, isVendorAuthOpen]);
 
   const handleNavigate = (pageId) => {
-    const validPages = ['home', 'about', 'products', 'events', 'contact', '404'];
+    const validPages = ['home', 'about', 'products', 'events', 'contact', 'orders', '404'];
     const targetPage = validPages.includes(pageId) ? pageId : '404';
 
     if (targetPage === activePage) {
@@ -220,6 +229,7 @@ export default function App() {
       }
       return [...prevItems, { ...item, quantity: 1 }];
     });
+    setIsCartOpen(true);
   };
 
   const handleUpdateQuantity = (id, newQuantity) => {
@@ -232,11 +242,13 @@ export default function App() {
     setCartItems((prevItems) => prevItems.filter((item) => item.id !== id));
   };
 
-  const handleCheckout = () => {
+  const handleClearCart = () => {
+    setCartItems([]);
+  };
+
+  const handleOrderPlaced = () => {
     setIsCartOpen(false);
-    openLeadModal('product', {
-      name: `Shopping Bag Checkout (${cartItems.reduce((a, b) => a + (b.quantity || 1), 0)} items)`
-    });
+    handleNavigate('orders');
   };
 
   const handleDownloadCatalog = () => {
@@ -305,7 +317,7 @@ export default function App() {
   const cartItemCount = cartItems.reduce((acc, item) => acc + (item.quantity || 1), 0);
 
   return (
-    <div className="min-h-screen bg-[#FAF6EE] text-[#18110F] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#FAF6EE] text-[#18110F] flex flex-col font-sans pb-16 lg:pb-0">
       {/* Navbar */}
       <Navbar
         activePage={activePage}
@@ -315,6 +327,9 @@ export default function App() {
         onOpenInquire={() => openLeadModal('wholesale')}
         onOpenCart={() => setIsCartOpen(true)}
         cartItemCount={cartItemCount}
+        vendor={vendor}
+        onOpenVendorAuth={() => setIsVendorAuthOpen(true)}
+        onOpenOrders={() => handleNavigate('orders')}
       />
 
       {/* Main Content Sections with Smooth Page Switch Transition */}
@@ -337,7 +352,7 @@ export default function App() {
                       <button onClick={() => handleNavigate('home')} className="hover:underline text-amber-100/90 cursor-pointer">Home</button>
                       <span className="text-white/60">/</span>
                       <span className="capitalize font-bold text-white">
-                        {activePage === 'about' ? 'About Us' : activePage === 'products' ? 'Products' : activePage === 'events' ? 'Events' : activePage === 'contact' ? 'Contact' : activePage}
+                        {activePage === 'about' ? 'About Us' : activePage === 'products' ? 'Products' : activePage === 'events' ? 'Events' : activePage === 'contact' ? 'Contact' : activePage === 'orders' ? 'My Orders' : activePage}
                       </span>
                     </div>
                     <h1 className="text-xs sm:text-base md:text-lg font-bold text-white tracking-tight leading-snug truncate">
@@ -345,6 +360,7 @@ export default function App() {
                       {activePage === 'products' && 'Product Portfolio'}
                       {activePage === 'events' && 'Exhibitions & Live Event Showcase'}
                       {activePage === 'contact' && 'Contact Us — Inquiries'}
+                      {activePage === 'orders' && 'Wholesale Orders & Live Delivery Tracking'}
                     </h1>
                   </div>
 
@@ -385,6 +401,9 @@ export default function App() {
                   onSelectCategory={setSelectedCategory}
                   onEnquire={(product) => openLeadModal('product', product)}
                   onAddToCart={handleAddToCart}
+                  onUpdateQuantity={handleUpdateQuantity}
+                  onRemoveFromCart={handleRemoveFromCart}
+                  cartItems={cartItems}
                   onQuickView={(product) => setQuickViewProduct(product)}
                 />
                 <MarqueeBanner theme="crimson" />
@@ -420,6 +439,9 @@ export default function App() {
                   onSelectCategory={handleSelectCategory}
                   onEnquire={(product) => openLeadModal('product', product)}
                   onAddToCart={handleAddToCart}
+                  onUpdateQuantity={handleUpdateQuantity}
+                  onRemoveFromCart={handleRemoveFromCart}
+                  cartItems={cartItems}
                   onQuickView={(product) => setQuickViewProduct(product)}
                   forceFullView={true}
                 />
@@ -444,6 +466,15 @@ export default function App() {
                 <ContactSection isCompact={false} />
                 <ContactCTA onOpenInquire={() => openLeadModal('wholesale')} />
               </>
+            )}
+
+            {/* 8. Dedicated Wholesale Orders & Delivery Tracking Page */}
+            {activePage === 'orders' && (
+              <OrdersPage
+                vendor={vendor}
+                onNavigate={handleNavigate}
+                onOpenVendorAuth={() => setIsVendorAuthOpen(true)}
+              />
             )}
 
             {/* 8. Dedicated 404 Page Not Found */}
@@ -471,7 +502,29 @@ export default function App() {
         cartItems={cartItems}
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveFromCart}
-        onCheckout={handleCheckout}
+        onClearCart={handleClearCart}
+        vendor={vendor}
+        onRequireVendorAuth={() => setIsVendorAuthOpen(true)}
+        onOrderPlaced={handleOrderPlaced}
+      />
+
+      {/* Vendor OTP Login & Shop Profile Modal */}
+      <VendorAuthModal
+        isOpen={isVendorAuthOpen}
+        onClose={() => setIsVendorAuthOpen(false)}
+        initialVendor={vendor}
+        onSuccess={(v) => setVendor(v)}
+      />
+
+      {/* Android App Bottom Navigation Bar */}
+      <MobileBottomNav
+        activePage={activePage}
+        onNavigate={handleNavigate}
+        onOpenOrders={() => handleNavigate('orders')}
+        onOpenCart={() => setIsCartOpen(true)}
+        onOpenVendorAuth={() => setIsVendorAuthOpen(true)}
+        cartItemCount={cartItemCount}
+        vendor={vendor}
       />
 
       {/* Lead Generation & Quick View Modals */}

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Search, X, Eye, ArrowRight } from 'lucide-react';
+import { Mail, Search, X, Eye, ArrowRight, ShoppingBag } from 'lucide-react';
 import { showcaseProducts } from '../data/products';
 import { getProductImage, handleImageError } from '../utils/imageUrl';
 
@@ -20,6 +20,10 @@ const FILTER_TABS = [
 
 export default function IconicCatalog({
   onEnquire,
+  onAddToCart,
+  onUpdateQuantity,
+  onRemoveFromCart,
+  cartItems = [],
   onQuickView,
   selectedCategory = 'all',
   onSelectCategory,
@@ -261,12 +265,12 @@ export default function IconicCatalog({
                   <div className="p-2.5 sm:p-4 flex-1 flex flex-col justify-between bg-white text-left">
                     <div>
                       {/* Category Label */}
-                      <span className="block text-[8px] sm:text-[9.5px] font-outfit font-extrabold tracking-[0.14em] text-gray-400 uppercase mb-0.5 sm:mb-1 truncate">
+                      <span className="block text-[10px] sm:text-[10.5px] font-outfit font-extrabold tracking-[0.12em] text-gray-500 uppercase mb-0.5 sm:mb-1 truncate">
                         {p.category}
                       </span>
 
                       {/* Product Name */}
-                      <h3 className="text-xs sm:text-sm md:text-base font-outfit font-black text-[#18110F] tracking-tight leading-snug group-hover:text-[#8B001D] transition-colors line-clamp-2 min-h-[2rem] sm:min-h-[2.6rem]">
+                      <h3 className="text-sm sm:text-base font-outfit font-black text-[#18110F] tracking-tight leading-snug group-hover:text-[#8B001D] transition-colors line-clamp-2 min-h-[2.4rem] sm:min-h-[2.7rem]">
                         {p.name}
                       </h3>
 
@@ -305,21 +309,96 @@ export default function IconicCatalog({
                       )}
                     </div>
 
-                    {/* Inquire Wholesale Button */}
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        const chosenFlavor = selectedFlavors[p.id];
-                        const productToInquire = chosenFlavor
-                          ? { ...p, selectedFlavor: chosenFlavor, name: `${p.name} (${chosenFlavor})` }
-                          : p;
-                        if (onEnquire) onEnquire(productToInquire);
-                      }}
-                      className="w-full bg-[#8B001D] hover:bg-[#720617] active:scale-95 text-white py-1.5 sm:py-2.5 px-2 sm:px-3 rounded-full text-[9px] sm:text-xs font-outfit font-black uppercase tracking-wider shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer mt-2.5 sm:mt-3.5"
-                    >
-                      <Mail className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-300 shrink-0" />
-                      <span className="truncate">INQUIRE WHOLESALE</span>
-                    </button>
+                    {/* Wholesale Box Price + Action Buttons */}
+                    {(() => {
+                      const chosenFlavor = activeFlavor;
+                      const cartItemId = chosenFlavor ? `${p.id}__${chosenFlavor}` : p.id;
+                      const inCart = cartItems.find((c) => c.id === cartItemId || c.id === p.id);
+                      const boxPrice = p.boxMrp || p.kcPrice || 150;
+                      const productPayload = {
+                        ...p,
+                        id: cartItemId,
+                        image: cardImage,
+                        selectedFlavor: chosenFlavor || undefined,
+                        name: chosenFlavor ? `${p.name} (${chosenFlavor})` : p.name
+                      };
+
+                      return (
+                        <div className="mt-2.5 sm:mt-3.5 space-y-2">
+                          <div className="flex items-center justify-between text-[11px] sm:text-xs font-outfit">
+                            <span className="text-gray-600 font-semibold truncate">
+                              {p.unitMrp ? `${p.unitMrp}/pc · ` : ''}
+                              {p.format || 'Master Box'}
+                            </span>
+                            <span className="font-black text-[#8B001D] text-xs sm:text-sm shrink-0">
+                              ₹{boxPrice}/box
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            {inCart ? (
+                              <div
+                                onClick={(e) => e.stopPropagation()}
+                                className="flex-1 flex items-center justify-between bg-[#8B001D] text-white rounded-full py-1.5 px-2.5 shadow-xs"
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if ((inCart.quantity || 1) <= 1) {
+                                      if (onRemoveFromCart) onRemoveFromCart(inCart.id);
+                                    } else if (onUpdateQuantity) {
+                                      onUpdateQuantity(inCart.id, (inCart.quantity || 1) - 1);
+                                    }
+                                  }}
+                                  className="w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 font-black text-sm flex items-center justify-center cursor-pointer"
+                                  aria-label="Decrease box quantity"
+                                >
+                                  −
+                                </button>
+                                <span className="text-xs font-black">
+                                  {inCart.quantity || 1} Box{(inCart.quantity || 1) > 1 ? 'es' : ''}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (onUpdateQuantity) {
+                                      onUpdateQuantity(inCart.id, (inCart.quantity || 1) + 1);
+                                    }
+                                  }}
+                                  className="w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 font-black text-sm flex items-center justify-center cursor-pointer"
+                                  aria-label="Increase box quantity"
+                                >
+                                  +
+                                </button>
+                              </div>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  if (onAddToCart) onAddToCart(productPayload);
+                                }}
+                                className="flex-1 bg-[#8B001D] hover:bg-[#720617] active:scale-95 text-white py-2 sm:py-2.5 px-3 rounded-full text-[11px] sm:text-xs font-outfit font-black uppercase tracking-wider shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                              >
+                                <ShoppingBag className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                                <span className="truncate">ADD BOX</span>
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                if (onEnquire) onEnquire(productPayload);
+                              }}
+                              title="Inquire Wholesale"
+                              className="p-2 rounded-full bg-[#FAF4EB] hover:bg-[#F2E6D5] text-[#8B001D] border border-amber-900/15 transition-all cursor-pointer shrink-0"
+                              aria-label="Inquire Wholesale"
+                            >
+                              <Mail className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })()}
                   </div>
                 </motion.div>
               );

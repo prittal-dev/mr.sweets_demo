@@ -1,0 +1,12 @@
+{
+  "appId": "com.mrsweet.wholesale",
+  "appName": "Mr. Sweet Wholesale",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

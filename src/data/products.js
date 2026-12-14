@@ -32,7 +32,7 @@ export const showcaseProducts = [
     section: 'Cream Waffer',
     packing: '1X16X40 PCS',
     format: 'Jar / 40 Pcs',
-    boxMrp: 200,
+    boxMrp: 300,
     unitMrp: '₹5',
     flavors: ['Mango', 'Chocolate', 'Strawberry', 'Orange'],
     image: '/products/cream-waffer/jumbo-fun-mango/Jumbo Fun Mango Wafer Display.png',
@@ -141,7 +141,7 @@ export const showcaseProducts = [
   {
     id: 'ws-6-red',
     srNo: 6,
-    name: 'Dairy Roll (Red)',
+    name: 'Daily Rolls (Red)',
     category: 'Waffer Sticks',
     categorySlug: 'waffer-sticks',
     section: 'Waffer Sticks',
@@ -156,7 +156,7 @@ export const showcaseProducts = [
   {
     id: 'ws-6-blue',
     srNo: 6.1,
-    name: 'Dairy Roll (Blue)',
+    name: 'Daily Rolls (Blue)',
     category: 'Waffer Sticks',
     categorySlug: 'waffer-sticks',
     section: 'Waffer Sticks',
@@ -171,7 +171,7 @@ export const showcaseProducts = [
   {
     id: 'ws-6-dark',
     srNo: 6.2,
-    name: 'Dairy Roll (Dark)',
+    name: 'Daily Rolls (Dark)',
     category: 'Waffer Sticks',
     categorySlug: 'waffer-sticks',
     section: 'Waffer Sticks',
@@ -201,7 +201,7 @@ export const showcaseProducts = [
   {
     id: 'ws-8',
     srNo: 8,
-    name: 'Dairy Roll (Milky)',
+    name: 'Daily Rolls (Milky)',
     category: 'Waffer Sticks',
     categorySlug: 'waffer-sticks',
     section: 'Waffer Sticks',
@@ -572,7 +572,20 @@ export const showcaseProducts = [
     unitMrp: '₹5',
     image: '/products/surprise-eggs/mr-joe-pvc-jar/mr joe pvc jar.webp'
   },
-  /* [Pending Image] {
+  {
+    id: 'se-34b',
+    srNo: 34.5,
+    name: 'Mr. Joe Plastic Container',
+    category: 'Surprise Eggs',
+    categorySlug: 'surprise-eggs',
+    section: 'Surprise Eggs',
+    packing: '1X12X60 PCS',
+    format: 'Bucket / 60 Pcs',
+    boxMrp: 300,
+    unitMrp: '₹5',
+    image: '/products/surprise-eggs/mr-joe-plastic-container/Mr. Joe Milky Choco Product Scene.png'
+  },
+  {
     id: 'se-35',
     srNo: 35,
     name: 'Junior Joe Plastic Container',
@@ -583,9 +596,9 @@ export const showcaseProducts = [
     format: 'Bucket / 60 Pcs (Without Light)',
     boxMrp: 300,
     unitMrp: '₹5',
-    image: ''
-  }, */
-  /* [Pending Image] {
+    image: '/products/surprise-eggs/junior-joe-plastic-container/Mr. Sweet Junior Joe Egg Display.png'
+  },
+  {
     id: 'se-36',
     srNo: 36,
     name: 'Krispy Toy Plastic Container',
@@ -596,8 +609,8 @@ export const showcaseProducts = [
     format: 'Bucket / 60 Pcs',
     boxMrp: 300,
     unitMrp: '₹5',
-    image: ''
-  }, */
+    image: '/products/surprise-eggs/krispy-toy-plastic-container/Mr. Sweet Krispy Toy Surprise Tub.png'
+  },
   {
     id: 'se-37',
     srNo: 37,
@@ -609,7 +622,7 @@ export const showcaseProducts = [
     format: 'Bucket / 60 Pcs (2-3 Pcs Light)',
     boxMrp: 450,
     unitMrp: '₹15',
-    image: '/products/surprise-eggs/double-enjoy-jar/double enjoy jar.webp'
+    image: '/products/surprise-eggs/double-enjoy-jar/Mr. Sweet Double Enjoy Display.png'
   },
 
   // =========================================================================
@@ -628,6 +641,19 @@ export const showcaseProducts = [
     unitMrp: '₹5',
     kcPrice: 120,
     image: '/products/chocolate-waffer/snak-break-box/snak break box.webp'
+  },
+  {
+    id: 'cw-38b',
+    srNo: 38.5,
+    name: 'Breaking Wafer Box',
+    category: 'Chocolate Coated Waffers',
+    categorySlug: 'chocolate-waffer',
+    section: 'Chocolate Coated Waffers',
+    packing: '1X18X40 PCS',
+    format: 'Tiffin Container / 40 Pcs',
+    boxMrp: 200,
+    unitMrp: '₹5',
+    image: '/products/chocolate-waffer/breaking-wafer-box/Mr. Sweet BREAKiNG Wafer Showcase.png'
   },
   {
     id: 'cw-39',
@@ -678,7 +704,7 @@ export const showcaseProducts = [
     packing: '1X18X40 PCS',
     format: 'Tiffin Container / 40 Pcs',
     boxMrp: 200,
-    unitMrp: '₹5',
+    unitMrp: '₹10',
     image: '/products/chocolate-waffer/toomuch-choco-waffer/Mr. Sweet Chocolatey Wafer Showcase.png'
   },
 
@@ -695,7 +721,7 @@ export const showcaseProducts = [
     packing: '1X18X40 PCS',
     format: 'Tiffin Container / 40 Pcs',
     boxMrp: 200,
-    unitMrp: '₹5',
+    unitMrp: '₹10',
     image: '/products/caramel-waffers/orley-creamy-milky/Orléy Milky Wafer Splash Ad.png'
   },
   {

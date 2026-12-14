@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X, Phone, Mail, ChevronRight, Calendar } from 'lucide-react';
+import { Menu, X, Phone, Mail, ChevronRight, Calendar, ShoppingBag, User, Package } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import SocialHubDropdown from './SocialHubDropdown';
 
@@ -10,7 +10,10 @@ export default function Navbar({
   onNavigateSection,
   onOpenInquire,
   onOpenCart,
-  cartItemCount = 0
+  cartItemCount = 0,
+  vendor = null,
+  onOpenVendorAuth,
+  onOpenOrders
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -38,8 +41,8 @@ export default function Navbar({
 
   return (
     <header className="sticky top-0 z-50 w-full shadow-soft bg-[#FFFDF9]/95 backdrop-blur-md transition-all duration-300">
-      {/* 1. TOP ANNOUNCEMENT BAR */}
-      <div className="bg-[#7B0D1E] text-white py-2 sm:py-2.5 px-3 sm:px-6 text-[10px] sm:text-[11.5px] md:text-xs font-bold tracking-wider uppercase border-b border-[#5A0614] relative z-20">
+      {/* 1. TOP ANNOUNCEMENT BAR (Hidden on compact mobile app view) */}
+      <div className="hidden sm:block bg-[#7B0D1E] text-white py-2 sm:py-2.5 px-3 sm:px-6 text-[10px] sm:text-[11.5px] md:text-xs font-bold tracking-wider uppercase border-b border-[#5A0614] relative z-20">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-1.5 sm:gap-2.5 text-center leading-tight flex-wrap">
           <span className="inline-flex items-center gap-1.5 text-white/95 shrink-0">
             <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-[2px] border border-emerald-400 bg-white/10 flex items-center justify-center shrink-0" title="100% Vegetarian Confectionery">
@@ -105,34 +108,56 @@ export default function Navbar({
             </div>
           </nav>
 
-          {/* RIGHT: Hotline, Enquire Now Button, User/Account Icon */}
-          <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0">
-            {/* Phone: +91 93500 60606 */}
-            <a
-              href="tel:+919350060606"
-              className="flex items-center gap-2.5 px-3 py-1.5 rounded-full hover:bg-[#FAF6EE] transition-colors group cursor-pointer border border-transparent hover:border-amber-900/10"
-              title="Call Mr. Prince Ghai: +91 93500 60606"
+          {/* RIGHT: Vendor Account, Orders, Bag & Enquire */}
+          <div className="hidden lg:flex items-center gap-2 xl:gap-3 shrink-0">
+            {/* Vendor Login / Profile */}
+            <button
+              onClick={onOpenVendorAuth}
+              className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FAF4EA] hover:bg-[#F3E6D3] text-[#8B001D] border border-amber-900/15 text-xs font-bold transition-all cursor-pointer"
+              title={vendor?.shopName || 'Vendor Login'}
             >
-              <div className="w-8 h-8 xl:w-9 xl:h-9 rounded-full bg-[#FAF4EA] text-[#8B001D] flex items-center justify-center border border-amber-200/80 group-hover:scale-105 transition-transform shadow-2xs">
-                <Phone className="w-4 h-4 text-[#8B001D]" />
-              </div>
-              <div className="flex flex-col text-left">
-                <span className="text-[9.5px] font-bold text-gray-500 uppercase tracking-wider leading-none">
-                  PHONE
+              <User className="w-3.5 h-3.5" />
+              <span className="max-w-[100px] truncate">
+                {vendor?.shopName || (vendor?.phone ? `+91 ${vendor.phone}` : 'Vendor Login')}
+              </span>
+            </button>
+
+            {/* Orders & Tracking */}
+            <button
+              onClick={() => onNavigate('orders')}
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-full border text-xs font-bold transition-all cursor-pointer ${
+                activePage === 'orders'
+                  ? 'bg-[#FDF2F4] text-[#E11D48] border-[#FCE2E6]'
+                  : 'bg-white hover:bg-[#FAF6EE] text-[#18110F] border-amber-900/15'
+              }`}
+              title="Track Mandoli Orders"
+            >
+              <Package className="w-3.5 h-3.5 text-[#8B001D]" />
+              <span>Orders</span>
+            </button>
+
+            {/* Wholesale Bag Button */}
+            <button
+              onClick={onOpenCart}
+              className="relative flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FAF4EA] hover:bg-[#F3E6D3] text-[#8B001D] border border-amber-900/15 text-xs font-bold transition-all cursor-pointer"
+              aria-label="Open Wholesale Bag"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              <span>Bag</span>
+              {cartItemCount > 0 && (
+                <span className="bg-[#8B001D] text-white text-[10px] font-black px-1.5 py-0.2 rounded-full">
+                  {cartItemCount}
                 </span>
-                <span className="text-xs xl:text-[13.5px] font-bold text-[#18110F] group-hover:text-[#8B001D] transition-colors leading-tight">
-                  +91 93500 60606
-                </span>
-              </div>
-            </a>
+              )}
+            </button>
 
             {/* Enquire Now Button */}
             <button
               onClick={onOpenInquire}
-              className="bg-[#8B001D] hover:bg-[#720617] active:scale-95 text-white text-xs xl:text-[13px] font-bold px-5 xl:px-6 py-2.5 xl:py-3 rounded-full shadow-md shadow-red-950/15 hover:shadow-lg hover:shadow-red-950/20 transition-all flex items-center gap-2 border border-red-400/30 cursor-pointer uppercase tracking-wider"
+              className="bg-[#8B001D] hover:bg-[#720617] active:scale-95 text-white text-xs xl:text-[13px] font-bold px-4 xl:px-5 py-2.5 rounded-full shadow-md shadow-red-950/15 hover:shadow-lg transition-all flex items-center gap-1.5 border border-red-400/30 cursor-pointer uppercase tracking-wider"
             >
               <Mail className="w-4 h-4 text-amber-300" />
-              <span>Enquire Now</span>
+              <span>Enquire</span>
             </button>
           </div>
 
@@ -143,24 +168,34 @@ export default function Navbar({
               <SocialHubDropdown align="right" />
             </div>
 
-            {/* Mobile Phone Icon */}
-            <a
-              href="tel:+919350060606"
-              className="p-1.5 sm:p-2 rounded-full bg-[#FAF6EE] text-[#8B001D] border border-amber-900/10 flex items-center justify-center active:scale-95 transition-transform"
-              title="Call +91 93500 60606"
-              aria-label="Call +91 93500 60606"
-            >
-              <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8B001D]" />
-            </a>
-
-            {/* Mobile Enquire CTA (Kept Accessible) */}
+            {/* Mobile Vendor Login Icon */}
             <button
-              onClick={onOpenInquire}
-              className="bg-[#8B001D] hover:bg-[#720617] text-white px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full shadow-xs text-[10px] sm:text-xs font-outfit font-extrabold flex items-center gap-1 sm:gap-1.5 cursor-pointer active:scale-95 transition-transform uppercase tracking-wider"
-              aria-label="Enquire Now"
+              onClick={onOpenVendorAuth}
+              className="p-1.5 sm:p-2 rounded-full bg-[#FAF6EE] text-[#8B001D] border border-amber-900/10 flex items-center justify-center active:scale-95 transition-transform"
+              title={vendor?.shopName || 'Vendor Login'}
+              aria-label="Vendor Login"
             >
-              <Mail className="w-3 h-3 text-amber-300" />
-              <span>Enquire</span>
+              <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8B001D]" />
+            </button>
+
+            {/* Mobile Orders Icon */}
+            <button
+              onClick={onOpenOrders}
+              className="p-1.5 sm:p-2 rounded-full bg-[#FAF6EE] text-[#8B001D] border border-amber-900/10 flex items-center justify-center active:scale-95 transition-transform"
+              title="My Orders & Tracking"
+              aria-label="My Orders"
+            >
+              <Package className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8B001D]" />
+            </button>
+
+            {/* Mobile Bag Button */}
+            <button
+              onClick={onOpenCart}
+              className="relative bg-[#8B001D] hover:bg-[#720617] text-white px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full shadow-xs text-[10px] sm:text-xs font-outfit font-extrabold flex items-center gap-1 cursor-pointer active:scale-95 transition-transform uppercase tracking-wider"
+              aria-label="Open Wholesale Bag"
+            >
+              <ShoppingBag className="w-3.5 h-3.5 text-amber-300" />
+              <span>{cartItemCount > 0 ? cartItemCount : 'Bag'}</span>
             </button>
 
 

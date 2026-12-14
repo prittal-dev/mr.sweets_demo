@@ -69,7 +69,7 @@ export default function WhyChooseUs({ onOpenInquire }) {
       id: 1,
       title: 'Premium Quality & Pure Veg',
       description:
-        'Strict zero-gelatin formulation using natural plant pectin and certified Swiss-grade cocoa, ensuring premium quality product standards and authentic pure vegetarian integrity across all confections.',
+        'Crafted with certified Swiss-grade cocoa and finest ingredients, ensuring premium quality product standards and authentic pure vegetarian integrity across all confections.',
       icon: ShieldCheck,
       iconColor: 'text-emerald-700 bg-emerald-50 border-emerald-200',
       tag: 'PREMIUM QUALITY CERTIFIED'
@@ -78,7 +78,7 @@ export default function WhyChooseUs({ onOpenInquire }) {
       id: 2,
       title: 'Crunch-Shield Packaging',
       description:
-        'Multi-barrier moisture-lock foil wrapping and airtight snap-lid tubs keep wafer cones and rolls exceptionally crispy for up to 12 months under Indian weather.',
+        'Multi-barrier moisture-lock foil wrapping and airtight snap-lid tubs keep wafer cones and rolls exceptionally crispy for up to 6-9 months under Indian weather.',
       icon: PackageCheck,
       iconColor: 'text-amber-700 bg-amber-50 border-amber-200',
       tag: 'MOISTURE BARRIER'
@@ -87,7 +87,7 @@ export default function WhyChooseUs({ onOpenInquire }) {
       id: 3,
       title: 'Consistent Retail Margins',
       description:
-        'Clear ₹5, ₹10, and ₹15 impulse price points engineered for rapid counter turnover with protected margins for stockists, distributors, and retailers.',
+        'Clear ₹5, ₹10, ₹15, and ₹25 impulse price points engineered for rapid counter turnover with protected margins for stockists, distributors, and retailers.',
       icon: TrendingUp,
       iconColor: 'text-[#8B001D] bg-red-50 border-red-200',
       tag: 'HIGH VELOCITY'
@@ -96,7 +96,7 @@ export default function WhyChooseUs({ onOpenInquire }) {
       id: 4,
       title: 'Deliver All Over Pan India',
       description:
-        'Dedicated regional hubs and reliable nationwide dispatch network delivering factory-fresh confections all over Pan-India with minimal lead times.',
+        'Reliable nationwide dispatch network delivering factory-fresh confections all over Pan-India with minimal lead times.',
       icon: Truck,
       iconColor: 'text-blue-700 bg-blue-50 border-blue-200',
       tag: 'PAN INDIA'
