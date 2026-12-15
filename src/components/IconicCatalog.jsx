@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Mail, Search, X, Eye, ArrowRight, ShoppingBag } from 'lucide-react';
 import { showcaseProducts } from '../data/products';
 import { getProductImage, handleImageError } from '../utils/imageUrl';
+import { fetchLiveProducts } from '../utils/wholesaleApi';
 
 // Exact 9 Categories from Handwritten Notebooks & Master Price List
 const FILTER_TABS = [
@@ -33,6 +34,19 @@ export default function IconicCatalog({
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(16);
   const [selectedFlavors, setSelectedFlavors] = useState({});
+  const [products, setProducts] = useState(showcaseProducts);
+
+  useEffect(() => {
+    let active = true;
+    fetchLiveProducts().then((live) => {
+      if (active && Array.isArray(live) && live.length > 0) {
+        setProducts(live);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Sync external category changes (e.g. from banner pills or navigation)
   useEffect(() => {
@@ -67,7 +81,7 @@ export default function IconicCatalog({
   };
 
   // Filter products by selected category and search query
-  const filteredProducts = showcaseProducts.filter((product) => {
+  const filteredProducts = products.filter((product) => {
     // Only display products with an active image
     if (!product.image) return false;
 

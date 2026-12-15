@@ -3,10 +3,29 @@ const isNativeAndroid =
 
 const API_BASE =
   import.meta.env.VITE_API_BASE_URL ||
-  (isNativeAndroid ? 'http://10.0.2.2:5055/api' : '/api');
+  (isNativeAndroid ? 'https://mr-sweets.onrender.com/api' : '/api');
 
 const STORAGE_VENDOR_KEY = 'mrsweet_vendor_session';
 const STORAGE_ORDERS_KEY = 'mrsweet_wholesale_orders';
+const STORAGE_PRODUCTS_KEY = 'mrsweet_products_cache';
+
+export async function fetchLiveProducts() {
+  try {
+    const data = await tryFetch('/products');
+    if (Array.isArray(data.products) && data.products.length > 0) {
+      localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(data.products));
+      return data.products;
+    }
+  } catch {
+    // Fallback to cached products if offline
+  }
+  try {
+    const cached = localStorage.getItem(STORAGE_PRODUCTS_KEY);
+    return cached ? JSON.parse(cached) : null;
+  } catch {
+    return null;
+  }
+}
 
 const AREA_ESTIMATES = {
   Shahdara: { km: 6, twoWheelerFare: 90, threeWheelerFare: 260 },
@@ -74,7 +93,7 @@ function saveLocalOrders(orders) {
 async function tryFetch(path, options) {
   if (!API_BASE) throw new Error('No backend URL configured');
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 3500);
+  const timer = setTimeout(() => controller.abort(), 15000);
   try {
     const res = await fetch(`${API_BASE}${path}`, {
       headers: { 'Content-Type': 'application/json', ...(options?.headers || {}) },

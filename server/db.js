@@ -1,4 +1,5 @@
 import { MongoClient } from 'mongodb';
+import dns from 'dns';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -6,6 +7,7 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
+const SEED_PRODUCTS_FILE = path.join(__dirname, 'seedProducts.json');
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
@@ -19,11 +21,30 @@ export async function initDatabase() {
   }
 
   const client = new MongoClient(uri);
-  await client.connect();
+  try {
+    await client.connect();
+  } catch (err) {
+    if (err?.code === 'ECONNREFUSED' || String(err?.message).includes('querySrv')) {
+      dns.setServers(['8.8.8.8', '1.1.1.1']);
+      await client.connect();
+    } else {
+      throw err;
+    }
+  }
   mongoDb = client.db(process.env.MONGODB_DB || 'mrsweet_wholesale');
   await mongoDb.collection('vendors').createIndex({ phone: 1 }, { unique: true });
   await mongoDb.collection('orders').createIndex({ id: 1 }, { unique: true });
   await mongoDb.collection('otps').createIndex({ phone: 1 }, { unique: true });
+  await mongoDb.collection('products').createIndex({ id: 1 }, { unique: true });
+
+  const productCount = await mongoDb.collection('products').countDocuments();
+  if (productCount === 0 && fs.existsSync(SEED_PRODUCTS_FILE)) {
+    const seed = JSON.parse(fs.readFileSync(SEED_PRODUCTS_FILE, 'utf8'));
+    if (seed.length) {
+      await mongoDb.collection('products').insertMany(seed);
+      console.log(`Seeded ${seed.length} products into MongoDB`);
+    }
+  }
   console.log(`Database mode: MongoDB connected (${mongoDb.databaseName})`);
   return { mode: 'mongodb', dbName: mongoDb.databaseName };
 }
@@ -151,5 +172,40 @@ export const store = {
     if (idx !== -1) db.orders[idx] = order;
     saveJsonDb(db);
     return order;
+  },
+
+  async listProducts() {
+    if (mongoDb) {
+      return await mongoDb
+        .collection('products')
+        .find({}, { projection: { _id: 0 } })
+        .sort({ srNo: 1 })
+        .toArray();
+    }
+    const db = loadJsonDb();
+    if (!db.products && fs.existsSync(SEED_PRODUCTS_FILE)) {
+      db.products = JSON.parse(fs.readFileSync(SEED_PRODUCTS_FILE, 'utf8'));
+      saveJsonDb(db);
+    }
+    return db.products || [];
+  },
+
+  async upsertProduct(product) {
+    if (mongoDb) {
+      await mongoDb.collection('products').updateOne(
+        { id: product.id },
+        { $set: product },
+        { upsert: true }
+      );
+      return product;
+    }
+    const db = loadJsonDb();
+    const list = db.products || (fs.existsSync(SEED_PRODUCTS_FILE) ? JSON.parse(fs.readFileSync(SEED_PRODUCTS_FILE, 'utf8')) : []);
+    const idx = list.findIndex((p) => p.id === product.id);
+    if (idx === -1) list.push(product);
+    else list[idx] = { ...list[idx], ...product };
+    db.products = list;
+    saveJsonDb(db);
+    return idx === -1 ? product : list[idx];
   }
 };

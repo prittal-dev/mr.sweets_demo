@@ -63,6 +63,36 @@ app.get('/api/health', (_req, res) => {
 });
 
 // =========================================================================
+// LIVE PRODUCTS CATALOG (SYNCED ACROSS WEBSITE & ANDROID APK)
+// =========================================================================
+app.get('/api/products', async (_req, res) => {
+  const products = await store.listProducts();
+  res.json({ ok: true, count: products.length, products });
+});
+
+app.post('/api/admin/products', async (req, res) => {
+  const product = req.body;
+  if (!product?.id || !product?.name) {
+    return res.status(400).json({ error: 'Product id and name are required.' });
+  }
+  const saved = await store.upsertProduct({ ...product, updatedAt: new Date().toISOString() });
+  res.status(201).json({ ok: true, product: saved });
+});
+
+app.put('/api/admin/products/:id', async (req, res) => {
+  const products = await store.listProducts();
+  const existing = products.find((p) => p.id === req.params.id);
+  if (!existing) return res.status(404).json({ error: 'Product not found.' });
+  const updated = await store.upsertProduct({
+    ...existing,
+    ...req.body,
+    id: req.params.id,
+    updatedAt: new Date().toISOString()
+  });
+  res.json({ ok: true, product: updated });
+});
+
+// =========================================================================
 // VENDOR OTP AUTHENTICATION
 // =========================================================================
 app.post('/api/auth/send-otp', async (req, res) => {
