@@ -1,29 +1,8 @@
 import express from 'express';
 import cors from 'cors';
 import crypto from 'crypto';
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
 import 'dotenv/config';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.join(__dirname, 'data');
-const DB_FILE = path.join(DATA_DIR, 'db.json');
-
-fs.mkdirSync(DATA_DIR, { recursive: true });
-
-function loadDb() {
-  if (!fs.existsSync(DB_FILE)) {
-    const initial = { vendors: [], otps: {}, orders: [] };
-    fs.writeFileSync(DB_FILE, JSON.stringify(initial, null, 2));
-    return initial;
-  }
-  return JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
-}
-
-function saveDb(db) {
-  fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2));
-}
+import { initDatabase, getDbMode, store } from './db.js';
 
 const app = express();
 app.use(cors());
@@ -74,6 +53,7 @@ app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
     service: 'Mr. Sweet Wholesale API',
+    database: getDbMode(),
     pickupHub: 'Mandoli, Delhi',
     modes: {
       razorpay: process.env.RAZORPAY_KEY_ID ? 'live' : 'sandbox',
@@ -85,30 +65,26 @@ app.get('/api/health', (_req, res) => {
 // =========================================================================
 // VENDOR OTP AUTHENTICATION
 // =========================================================================
-app.post('/api/auth/send-otp', (req, res) => {
+app.post('/api/auth/send-otp', async (req, res) => {
   const phone = String(req.body?.phone || '').replace(/\D/g, '').slice(-10);
   if (phone.length !== 10) {
     return res.status(400).json({ error: 'Enter a valid 10-digit mobile number.' });
   }
 
   const otp = String(Math.floor(100000 + Math.random() * 900000));
-  const db = loadDb();
-  db.otps[phone] = { otp, expiresAt: Date.now() + 10 * 60 * 1000 };
-  saveDb(db);
+  await store.saveOtp(phone, otp, Date.now() + 10 * 60 * 1000);
 
   res.json({
     ok: true,
     message: `OTP sent to +91 ${phone}`,
-    // Returned only in non-production / demo mode so client can test without SMS gateway
     demoOtp: process.env.NODE_ENV === 'production' ? undefined : otp
   });
 });
 
-app.post('/api/auth/verify-otp', (req, res) => {
+app.post('/api/auth/verify-otp', async (req, res) => {
   const phone = String(req.body?.phone || '').replace(/\D/g, '').slice(-10);
   const otp = String(req.body?.otp || '').trim();
-  const db = loadDb();
-  const record = db.otps[phone];
+  const record = await store.getOtp(phone);
 
   if (!record || record.expiresAt < Date.now()) {
     return res.status(400).json({ error: 'OTP expired. Please request a new one.' });
@@ -117,8 +93,8 @@ app.post('/api/auth/verify-otp', (req, res) => {
     return res.status(400).json({ error: 'Invalid OTP.' });
   }
 
-  delete db.otps[phone];
-  let vendor = db.vendors.find((v) => v.phone === phone);
+  await store.deleteOtp(phone);
+  let vendor = await store.findVendorByPhone(phone);
   if (!vendor) {
     vendor = {
       id: `VND-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
@@ -129,21 +105,21 @@ app.post('/api/auth/verify-otp', (req, res) => {
       address: req.body?.address || '',
       pincode: req.body?.pincode || '',
       gstin: req.body?.gstin || '',
+      lat: req.body?.lat || null,
+      lng: req.body?.lng || null,
       verified: true,
       createdAt: new Date().toISOString()
     };
-    db.vendors.push(vendor);
+    await store.upsertVendor(vendor);
   }
-  saveDb(db);
 
   const token = crypto.createHash('sha256').update(`${vendor.id}:${vendor.phone}`).digest('hex');
   res.json({ ok: true, token, vendor });
 });
 
-app.put('/api/auth/profile', (req, res) => {
+app.put('/api/auth/profile', async (req, res) => {
   const phone = String(req.body?.phone || '').replace(/\D/g, '').slice(-10);
-  const db = loadDb();
-  const vendor = db.vendors.find((v) => v.phone === phone);
+  const vendor = await store.findVendorByPhone(phone);
   if (!vendor) return res.status(404).json({ error: 'Vendor not found.' });
 
   const fields = ['shopName', 'ownerName', 'area', 'address', 'pincode', 'gstin', 'lat', 'lng'];
@@ -151,7 +127,7 @@ app.put('/api/auth/profile', (req, res) => {
     if (req.body[f] !== undefined) vendor[f] = req.body[f];
   }
   vendor.updatedAt = new Date().toISOString();
-  saveDb(db);
+  await store.upsertVendor(vendor);
   res.json({ ok: true, vendor });
 });
 
@@ -195,7 +171,6 @@ app.post('/api/payments/razorpay/order', async (req, res) => {
     }
   }
 
-  // Sandbox mode
   res.json({
     ok: true,
     mode: 'sandbox',
@@ -208,7 +183,7 @@ app.post('/api/payments/razorpay/order', async (req, res) => {
   });
 });
 
-app.post('/api/orders', (req, res) => {
+app.post('/api/orders', async (req, res) => {
   const { vendor, items = [], paymentMethod = 'COD', paymentMeta = {} } = req.body || {};
   if (!vendor?.phone || !items.length) {
     return res.status(400).json({ error: 'Vendor details and at least 1 box are required.' });
@@ -230,7 +205,7 @@ app.post('/api/orders', (req, res) => {
     subtotal,
     deliveryFee: quote.vendorDeliveryFee,
     totalAmount,
-    paymentMethod, // 'ONLINE' | 'COD' | 'BILL_TO_BILL'
+    paymentMethod,
     paymentStatus: paymentMethod === 'ONLINE' && paymentMeta.verified ? 'PAID' : 'PENDING',
     paymentMeta,
     delivery: {
@@ -258,23 +233,18 @@ app.post('/api/orders', (req, res) => {
     updatedAt: now
   };
 
-  const db = loadDb();
-  db.orders.unshift(order);
-  saveDb(db);
-
+  await store.createOrder(order);
   res.status(201).json({ ok: true, order });
 });
 
-app.get('/api/orders', (req, res) => {
+app.get('/api/orders', async (req, res) => {
   const phone = String(req.query.phone || '').replace(/\D/g, '').slice(-10);
-  const db = loadDb();
-  const orders = phone ? db.orders.filter((o) => o.vendor?.phone === phone) : db.orders;
+  const orders = await store.listOrders(phone || null);
   res.json({ ok: true, orders });
 });
 
-app.get('/api/orders/:id', (req, res) => {
-  const db = loadDb();
-  const order = db.orders.find((o) => o.id === req.params.id);
+app.get('/api/orders/:id', async (req, res) => {
+  const order = await store.findOrder({ id: req.params.id });
   if (!order) return res.status(404).json({ error: 'Order not found.' });
   res.json({ ok: true, order });
 });
@@ -282,7 +252,7 @@ app.get('/api/orders/:id', (req, res) => {
 // =========================================================================
 // WEBHOOKS: RAZORPAY PAYMENT & PORTER DELIVERY STATUS
 // =========================================================================
-app.post('/api/webhooks/razorpay', (req, res) => {
+app.post('/api/webhooks/razorpay', async (req, res) => {
   const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
   const sig = req.headers['x-razorpay-signature'];
 
@@ -295,12 +265,11 @@ app.post('/api/webhooks/razorpay', (req, res) => {
   if (event?.event === 'payment.captured') {
     const orderId = event?.payload?.payment?.entity?.notes?.mrsOrderId;
     if (orderId) {
-      const db = loadDb();
-      const order = db.orders.find((o) => o.id === orderId);
+      const order = await store.findOrder({ id: orderId });
       if (order) {
         order.paymentStatus = 'PAID';
         order.updatedAt = new Date().toISOString();
-        saveDb(db);
+        await store.updateOrder(order);
       }
     }
   }
@@ -341,7 +310,7 @@ function applyDeliveryWebhook(order, payload) {
   order.updatedAt = now;
 }
 
-app.post('/api/webhooks/porter', (req, res) => {
+app.post('/api/webhooks/porter', async (req, res) => {
   const secret = process.env.PORTER_WEBHOOK_SECRET;
   const sig = req.headers['x-porter-signature'];
   if (secret) {
@@ -350,21 +319,18 @@ app.post('/api/webhooks/porter', (req, res) => {
   }
 
   const payload = req.body || {};
-  const db = loadDb();
-  const order = db.orders.find(
-    (o) => o.id === payload.order_id || o.delivery?.trackingId === payload.tracking_id
-  );
+  const order = await store.findOrder({
+    $or: [{ id: payload.order_id }, { 'delivery.trackingId': payload.tracking_id }]
+  });
   if (!order) return res.status(404).json({ error: 'Order not found for webhook' });
 
   applyDeliveryWebhook(order, payload);
-  saveDb(db);
+  await store.updateOrder(order);
   res.json({ ok: true, order });
 });
 
-// Admin / Mandoli Warehouse helper to simulate or trigger next delivery status
-app.post('/api/admin/orders/:id/advance', (req, res) => {
-  const db = loadDb();
-  const order = db.orders.find((o) => o.id === req.params.id);
+app.post('/api/admin/orders/:id/advance', async (req, res) => {
+  const order = await store.findOrder({ id: req.params.id });
   if (!order) return res.status(404).json({ error: 'Order not found.' });
 
   const flow = ['packed', 'driver_assigned', 'trip_started', 'in_transit', 'delivered'];
@@ -385,10 +351,17 @@ app.post('/api/admin/orders/:id/advance', (req, res) => {
     vehicle_number: order.delivery.vehicleNumber || 'DL-1L-AB-4321',
     collect_cash_confirmed: nextStatus === 'delivered'
   });
-  saveDb(db);
+  await store.updateOrder(order);
   res.json({ ok: true, order });
 });
 
-app.listen(PORT, () => {
-  console.log(`Mr. Sweet Wholesale API running on http://localhost:${PORT}`);
-});
+initDatabase()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Mr. Sweet Wholesale API running on http://localhost:${PORT}`);
+    });
+  })
+  .catch((err) => {
+    console.error('Database initialization failed:', err);
+    process.exit(1);
+  });

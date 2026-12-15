@@ -9,22 +9,27 @@ export default function MobileBottomNav({
   onOpenCart,
   onOpenVendorAuth,
   cartItemCount = 0,
-  vendor = null
+  vendor = null,
+  isApk = false
 }) {
   const tabs = [
-    {
-      id: 'home',
-      label: 'Home',
-      icon: Home,
-      active: activePage === 'home',
-      onClick: () => onNavigate('home')
-    },
+    ...(!isApk
+      ? [
+          {
+            id: 'home',
+            label: 'Home',
+            icon: Home,
+            active: activePage === 'home',
+            onClick: () => onNavigate('home')
+          }
+        ]
+      : []),
     {
       id: 'products',
       label: 'Catalog',
       icon: LayoutGrid,
-      active: activePage === 'products',
-      onClick: () => onNavigate('products')
+      active: activePage === 'products' || (isApk && activePage === 'home'),
+      onClick: () => onNavigate(isApk ? 'home' : 'products')
     },
     {
       id: 'orders',
@@ -56,7 +61,7 @@ export default function MobileBottomNav({
       aria-label="Android Bottom Navigation"
       className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white border-t border-amber-900/15 shadow-[0_-4px_18px_rgba(24,17,15,0.10)] pb-[env(safe-area-inset-bottom)]"
     >
-      <div className="grid grid-cols-5 h-[66px] max-w-lg mx-auto px-1">
+      <div className={`grid ${isApk ? 'grid-cols-4' : 'grid-cols-5'} h-[66px] max-w-lg mx-auto px-1`}>
         {tabs.map((tab) => {
           const Icon = tab.icon;
           return (

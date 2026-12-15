@@ -35,6 +35,12 @@ const sectionIdMap = {
   contact: 'contact'
 };
 
+const isApkAppMode = () => {
+  if (typeof window === 'undefined') return false;
+  if (window.Capacitor?.isNativePlatform?.()) return true;
+  return new URLSearchParams(window.location.search).get('app') === '1';
+};
+
 const getPageFromUrl = () => {
   const path = window.location.pathname.replace(/^\//, '').toLowerCase();
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
@@ -163,6 +169,7 @@ export default function App() {
   // Vendor App Auth State
   const [vendor, setVendor] = useState(() => getSavedVendorSession()?.vendor || null);
   const [isVendorAuthOpen, setIsVendorAuthOpen] = useState(false);
+  const isApk = isApkAppMode();
 
   // Lock background body scroll whenever any modal is open & pause Lenis
   React.useEffect(() => {
@@ -376,26 +383,9 @@ export default function App() {
               </div>
             )}
 
-            {/* 1. Full Home Experience */}
+            {/* 1. Full Home Experience (Sober Catalog-Only in Android APK) */}
             {activePage === 'home' && (
-              <>
-                {/* 5-Banner Autoscroll Slider (Uncropped & 3-sec interval) */}
-                <HeroBannerSlider />
-                {/* Atelier Hero Section */}
-                <Hero
-                  onExploreCatalog={() => handleNavigate('products')}
-                  onRequestQuote={() => openLeadModal('wholesale')}
-                  onAboutClick={() => handleNavigate('about')}
-                />
-                {/* Strong B2B / Pan-India Distribution Section Immediately After Hero */}
-                <StatCardsSection
-                  onOpenInquire={() => openLeadModal('wholesale')}
-                />
-                <DualTickerBanner />
-                <CraftBanner
-                  selectedCategory={selectedCategory}
-                  onSelectCategory={handleSelectCategory}
-                />
+              isApk ? (
                 <IconicCatalog
                   selectedCategory={selectedCategory}
                   onSelectCategory={setSelectedCategory}
@@ -405,15 +395,46 @@ export default function App() {
                   onRemoveFromCart={handleRemoveFromCart}
                   cartItems={cartItems}
                   onQuickView={(product) => setQuickViewProduct(product)}
+                  forceFullView={true}
                 />
-                <MarqueeBanner theme="crimson" />
-                <AboutUs onOpenInquire={() => openLeadModal('wholesale')} />
-                <WhyChooseUs onOpenInquire={() => openLeadModal('wholesale')} />
-                <EventsSection onOpenInquire={() => openLeadModal('wholesale')} />
-                <TestimonialsSection />
-                <ContactSection onNavigate={handleNavigate} />
-                <ContactCTA onOpenInquire={() => openLeadModal('wholesale')} />
-              </>
+              ) : (
+                <>
+                  {/* 5-Banner Autoscroll Slider (Uncropped & 3-sec interval) */}
+                  <HeroBannerSlider />
+                  {/* Atelier Hero Section */}
+                  <Hero
+                    onExploreCatalog={() => handleNavigate('products')}
+                    onRequestQuote={() => openLeadModal('wholesale')}
+                    onAboutClick={() => handleNavigate('about')}
+                  />
+                  {/* Strong B2B / Pan-India Distribution Section Immediately After Hero */}
+                  <StatCardsSection
+                    onOpenInquire={() => openLeadModal('wholesale')}
+                  />
+                  <DualTickerBanner />
+                  <CraftBanner
+                    selectedCategory={selectedCategory}
+                    onSelectCategory={handleSelectCategory}
+                  />
+                  <IconicCatalog
+                    selectedCategory={selectedCategory}
+                    onSelectCategory={setSelectedCategory}
+                    onEnquire={(product) => openLeadModal('product', product)}
+                    onAddToCart={handleAddToCart}
+                    onUpdateQuantity={handleUpdateQuantity}
+                    onRemoveFromCart={handleRemoveFromCart}
+                    cartItems={cartItems}
+                    onQuickView={(product) => setQuickViewProduct(product)}
+                  />
+                  <MarqueeBanner theme="crimson" />
+                  <AboutUs onOpenInquire={() => openLeadModal('wholesale')} />
+                  <WhyChooseUs onOpenInquire={() => openLeadModal('wholesale')} />
+                  <EventsSection onOpenInquire={() => openLeadModal('wholesale')} />
+                  <TestimonialsSection />
+                  <ContactSection onNavigate={handleNavigate} />
+                  <ContactCTA onOpenInquire={() => openLeadModal('wholesale')} />
+                </>
+              )
             )}
 
             {/* 2. Dedicated About Us Page */}
@@ -445,8 +466,12 @@ export default function App() {
                   onQuickView={(product) => setQuickViewProduct(product)}
                   forceFullView={true}
                 />
-                <MarqueeBanner theme="dark" />
-                <ContactCTA onOpenInquire={() => openLeadModal('wholesale')} />
+                {!isApk && (
+                  <>
+                    <MarqueeBanner theme="dark" />
+                    <ContactCTA onOpenInquire={() => openLeadModal('wholesale')} />
+                  </>
+                )}
               </>
             )}
 
@@ -525,6 +550,7 @@ export default function App() {
         onOpenVendorAuth={() => setIsVendorAuthOpen(true)}
         cartItemCount={cartItemCount}
         vendor={vendor}
+        isApk={isApk}
       />
 
       {/* Lead Generation & Quick View Modals */}
