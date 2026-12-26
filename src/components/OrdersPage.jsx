@@ -23,7 +23,7 @@ const STAGES = [
   { key: 'DELIVERED', label: 'Delivered' }
 ];
 
-export default function OrdersPage({ vendor, onNavigate, onOpenVendorAuth }) {
+export default function OrdersPage({ vendor, onNavigate, onOpenVendorAuth, isApk = false }) {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(false);
   const [advancingId, setAdvancingId] = useState(null);
@@ -84,7 +84,7 @@ export default function OrdersPage({ vendor, onNavigate, onOpenVendorAuth }) {
           </div>
 
           <div className="flex items-center gap-2">
-            {!vendor?.phone && (
+            {isApk && !vendor?.phone && (
               <button
                 type="button"
                 onClick={onOpenVendorAuth}

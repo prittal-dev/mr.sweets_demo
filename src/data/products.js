@@ -35,12 +35,12 @@ export const showcaseProducts = [
     boxMrp: 300,
     unitMrp: '₹5',
     flavors: ['Mango', 'Chocolate', 'Strawberry', 'Orange'],
-    image: '/products/cream-waffer/jumbo-fun-mango/Jumbo Fun Mango Wafer Display.png',
+    image: '/products/cream-waffer/jumbo-fun-mango/Jumbo Fun Mango Wafer Display.webp',
     flavorImages: {
-      Mango: '/products/cream-waffer/jumbo-fun-mango/Jumbo Fun Mango Wafer Display.png',
-      Chocolate: '/products/cream-waffer/jumbo-fun-chococream/Mr Sweet Jumbo Fun Wafer Display.png',
-      Strawberry: '/products/cream-waffer/jumbo-fun-strawberry/Strawberry Waffer Stick Jar Showcase.png',
-      Orange: '/products/cream-waffer/jumbo-fun-orange/Jumbo Fun Orange Wafer Display.png'
+      Mango: '/products/cream-waffer/jumbo-fun-mango/Jumbo Fun Mango Wafer Display.webp',
+      Chocolate: '/products/cream-waffer/jumbo-fun-chococream/Mr Sweet Jumbo Fun Wafer Display.webp',
+      Strawberry: '/products/cream-waffer/jumbo-fun-strawberry/Strawberry Waffer Stick Jar Showcase.webp',
+      Orange: '/products/cream-waffer/jumbo-fun-orange/Jumbo Fun Orange Wafer Display.webp'
     }
   },
   {
@@ -270,7 +270,7 @@ export const showcaseProducts = [
     boxMrp: 150,
     unitMrp: '₹5',
     kcPrice: 120,
-    image: '/products/cones/dairy-cone-box/My Sweet Choco Cone Delight.png'
+    image: '/products/cones/dairy-cone-box/My Sweet Choco Cone Delight.webp'
   },
   /* [Pending Image] {
     id: 'cn-13',
@@ -531,7 +531,7 @@ export const showcaseProducts = [
     format: 'Big Jar / 60 Pcs',
     boxMrp: 300,
     unitMrp: '₹5',
-    image: '/products/surprise-eggs/krispy-toy-big-jar/Krispy Toy Surprise Jar Promo.png'
+    image: '/products/surprise-eggs/krispy-toy-big-jar/Krispy Toy Surprise Jar Promo.webp'
   },
   {
     id: 'se-32',
@@ -544,7 +544,7 @@ export const showcaseProducts = [
     format: 'PET Jar / 15 Pcs',
     boxMrp: 375,
     unitMrp: '₹25',
-    image: '/products/surprise-eggs/kids-toy-jar/Mr. Sweet Kids Toy Candy Display.png'
+    image: '/products/surprise-eggs/kids-toy-jar/Mr. Sweet Kids Toy Candy Display.webp'
   },
   {
     id: 'se-33',
@@ -583,7 +583,7 @@ export const showcaseProducts = [
     format: 'Bucket / 60 Pcs',
     boxMrp: 300,
     unitMrp: '₹5',
-    image: '/products/surprise-eggs/mr-joe-plastic-container/Mr. Joe Milky Choco Product Scene.png'
+    image: '/products/surprise-eggs/mr-joe-plastic-container/Mr. Joe Milky Choco Product Scene.webp'
   },
   {
     id: 'se-35',
@@ -596,7 +596,7 @@ export const showcaseProducts = [
     format: 'Bucket / 60 Pcs (Without Light)',
     boxMrp: 300,
     unitMrp: '₹5',
-    image: '/products/surprise-eggs/junior-joe-plastic-container/Mr. Sweet Junior Joe Egg Display.png'
+    image: '/products/surprise-eggs/junior-joe-plastic-container/Mr. Sweet Junior Joe Egg Display.webp'
   },
   {
     id: 'se-36',
@@ -609,7 +609,7 @@ export const showcaseProducts = [
     format: 'Bucket / 60 Pcs',
     boxMrp: 300,
     unitMrp: '₹5',
-    image: '/products/surprise-eggs/krispy-toy-plastic-container/Mr. Sweet Krispy Toy Surprise Tub.png'
+    image: '/products/surprise-eggs/krispy-toy-plastic-container/Mr. Sweet Krispy Toy Surprise Tub.webp'
   },
   {
     id: 'se-37',
@@ -622,7 +622,7 @@ export const showcaseProducts = [
     format: 'Bucket / 60 Pcs (2-3 Pcs Light)',
     boxMrp: 450,
     unitMrp: '₹15',
-    image: '/products/surprise-eggs/double-enjoy-jar/Mr. Sweet Double Enjoy Display.png'
+    image: '/products/surprise-eggs/double-enjoy-jar/Mr. Sweet Double Enjoy Display.webp'
   },
 
   // =========================================================================
@@ -653,7 +653,7 @@ export const showcaseProducts = [
     format: 'Tiffin Container / 40 Pcs',
     boxMrp: 200,
     unitMrp: '₹5',
-    image: '/products/chocolate-waffer/breaking-wafer-box/Mr. Sweet BREAKiNG Wafer Showcase.png'
+    image: '/products/chocolate-waffer/breaking-wafer-box/Mr. Sweet BREAKiNG Wafer Showcase.webp'
   },
   {
     id: 'cw-39',
@@ -666,7 +666,7 @@ export const showcaseProducts = [
     format: 'Tiffin Container / 40 Pcs',
     boxMrp: 200,
     unitMrp: '₹5',
-    image: '/products/chocolate-waffer/kick-choco-waffer/Kick Crispy Chocolate Wafer Advertisement.png'
+    image: '/products/chocolate-waffer/kick-choco-waffer/Kick Crispy Chocolate Wafer Advertisement.webp'
   },
   {
     id: 'cw-41',
@@ -679,7 +679,7 @@ export const showcaseProducts = [
     format: 'Tiffin Container / 40 Pcs',
     boxMrp: 200,
     unitMrp: '₹5',
-    image: '/products/chocolate-waffer/snikar-waffer/SNIKAR Chocolate Wafer Delight.png'
+    image: '/products/chocolate-waffer/snikar-waffer/SNIKAR Chocolate Wafer Delight.webp'
   },
   {
     id: 'cw-42',
@@ -692,7 +692,7 @@ export const showcaseProducts = [
     format: 'Tiffin Container / 40 Pcs',
     boxMrp: 200,
     unitMrp: '₹5',
-    image: '/products/chocolate-waffer/snackley-waffer/Snackley Chocolate Wafer Splash.png'
+    image: '/products/chocolate-waffer/snackley-waffer/Snackley Chocolate Wafer Splash.webp'
   },
   {
     id: 'cw-43',
@@ -705,7 +705,7 @@ export const showcaseProducts = [
     format: 'Tiffin Container / 40 Pcs',
     boxMrp: 200,
     unitMrp: '₹10',
-    image: '/products/chocolate-waffer/toomuch-choco-waffer/Mr. Sweet Chocolatey Wafer Showcase.png'
+    image: '/products/chocolate-waffer/toomuch-choco-waffer/Mr. Sweet Chocolatey Wafer Showcase.webp'
   },
 
   // =========================================================================
@@ -722,7 +722,7 @@ export const showcaseProducts = [
     format: 'Tiffin Container / 40 Pcs',
     boxMrp: 200,
     unitMrp: '₹10',
-    image: '/products/caramel-waffers/orley-creamy-milky/Orléy Milky Wafer Splash Ad.png'
+    image: '/products/caramel-waffers/orley-creamy-milky/Orléy Milky Wafer Splash Ad.webp'
   },
   {
     id: 'ccw-44',

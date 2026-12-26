@@ -337,6 +337,7 @@ export default function App() {
         vendor={vendor}
         onOpenVendorAuth={() => setIsVendorAuthOpen(true)}
         onOpenOrders={() => handleNavigate('orders')}
+        isApk={isApk}
       />
 
       {/* Main Content Sections with Smooth Page Switch Transition */}
@@ -499,6 +500,7 @@ export default function App() {
                 vendor={vendor}
                 onNavigate={handleNavigate}
                 onOpenVendorAuth={() => setIsVendorAuthOpen(true)}
+                isApk={isApk}
               />
             )}
 
@@ -531,6 +533,7 @@ export default function App() {
         vendor={vendor}
         onRequireVendorAuth={() => setIsVendorAuthOpen(true)}
         onOrderPlaced={handleOrderPlaced}
+        isApk={isApk}
       />
 
       {/* Vendor OTP Login & Shop Profile Modal */}

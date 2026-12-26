@@ -13,7 +13,8 @@ export default function Navbar({
   cartItemCount = 0,
   vendor = null,
   onOpenVendorAuth,
-  onOpenOrders
+  onOpenOrders,
+  isApk = false
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -110,17 +111,19 @@ export default function Navbar({
 
           {/* RIGHT: Vendor Account, Orders, Bag & Enquire */}
           <div className="hidden lg:flex items-center gap-2 xl:gap-3 shrink-0">
-            {/* Vendor Login / Profile */}
-            <button
-              onClick={onOpenVendorAuth}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FAF4EA] hover:bg-[#F3E6D3] text-[#8B001D] border border-amber-900/15 text-xs font-bold transition-all cursor-pointer"
-              title={vendor?.shopName || 'Vendor Login'}
-            >
-              <User className="w-3.5 h-3.5" />
-              <span className="max-w-[100px] truncate">
-                {vendor?.shopName || (vendor?.phone ? `+91 ${vendor.phone}` : 'Vendor Login')}
-              </span>
-            </button>
+            {/* Vendor Login / Profile (APK only) */}
+            {isApk && (
+              <button
+                onClick={onOpenVendorAuth}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FAF4EA] hover:bg-[#F3E6D3] text-[#8B001D] border border-amber-900/15 text-xs font-bold transition-all cursor-pointer"
+                title={vendor?.shopName || 'Vendor Login'}
+              >
+                <User className="w-3.5 h-3.5" />
+                <span className="max-w-[100px] truncate">
+                  {vendor?.shopName || (vendor?.phone ? `+91 ${vendor.phone}` : 'Vendor Login')}
+                </span>
+              </button>
+            )}
 
             {/* Orders & Tracking */}
             <button
@@ -168,15 +171,17 @@ export default function Navbar({
               <SocialHubDropdown align="right" />
             </div>
 
-            {/* Mobile Vendor Login Icon */}
-            <button
-              onClick={onOpenVendorAuth}
-              className="p-1.5 sm:p-2 rounded-full bg-[#FAF6EE] text-[#8B001D] border border-amber-900/10 flex items-center justify-center active:scale-95 transition-transform"
-              title={vendor?.shopName || 'Vendor Login'}
-              aria-label="Vendor Login"
-            >
-              <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8B001D]" />
-            </button>
+            {/* Mobile Vendor Login Icon (APK only) */}
+            {isApk && (
+              <button
+                onClick={onOpenVendorAuth}
+                className="p-1.5 sm:p-2 rounded-full bg-[#FAF6EE] text-[#8B001D] border border-amber-900/10 flex items-center justify-center active:scale-95 transition-transform"
+                title={vendor?.shopName || 'Vendor Login'}
+                aria-label="Vendor Login"
+              >
+                <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8B001D]" />
+              </button>
+            )}
 
             {/* Mobile Orders Icon */}
             <button

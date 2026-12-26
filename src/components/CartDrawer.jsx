@@ -28,7 +28,8 @@ export default function CartDrawer({
   onClearCart,
   vendor,
   onRequireVendorAuth,
-  onOrderPlaced
+  onOrderPlaced,
+  isApk = false
 }) {
   const [paymentMethod, setPaymentMethod] = useState('COD'); // 'ONLINE' | 'COD' | 'BILL_TO_BILL'
   const [submitting, setSubmitting] = useState(false);
@@ -240,35 +241,37 @@ export default function CartDrawer({
           {/* Drawer Footer & Checkout */}
           {cartItems.length > 0 && (
             <div className="p-4 sm:p-5 border-t border-red-100 bg-[#FFFDF9] space-y-3">
-              {/* Vendor Status Strip */}
-              <div className="flex items-center justify-between text-[11px] bg-[#FAF4EB] px-3 py-2 rounded-xl border border-amber-900/10">
-                {vendor?.phone ? (
-                  <>
-                    <span className="font-bold text-[#18110F] flex items-center gap-1.5 truncate">
-                      <UserCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      {vendor.shopName || `+91 ${vendor.phone}`} ({area})
-                    </span>
-                    <button
-                      type="button"
-                      onClick={onRequireVendorAuth}
-                      className="text-[#8B001D] font-bold underline shrink-0 ml-2"
-                    >
-                      Edit
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <span className="text-gray-600 font-semibold">Login required to dispatch order</span>
-                    <button
-                      type="button"
-                      onClick={onRequireVendorAuth}
-                      className="text-[#8B001D] font-extrabold underline shrink-0 ml-2"
-                    >
-                      Vendor Login
-                    </button>
-                  </>
-                )}
-              </div>
+              {/* Vendor Status Strip (APK only) */}
+              {isApk && (
+                <div className="flex items-center justify-between text-[11px] bg-[#FAF4EB] px-3 py-2 rounded-xl border border-amber-900/10">
+                  {vendor?.phone ? (
+                    <>
+                      <span className="font-bold text-[#18110F] flex items-center gap-1.5 truncate">
+                        <UserCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        {vendor.shopName || `+91 ${vendor.phone}`} ({area})
+                      </span>
+                      <button
+                        type="button"
+                        onClick={onRequireVendorAuth}
+                        className="text-[#8B001D] font-bold underline shrink-0 ml-2"
+                      >
+                        Edit
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <span className="text-gray-600 font-semibold">Login required to dispatch order</span>
+                      <button
+                        type="button"
+                        onClick={onRequireVendorAuth}
+                        className="text-[#8B001D] font-extrabold underline shrink-0 ml-2"
+                      >
+                        Vendor Login
+                      </button>
+                    </>
+                  )}
+                </div>
+              )}
 
               {/* Payment Method Selector */}
               <div>

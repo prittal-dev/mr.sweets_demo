@@ -46,14 +46,18 @@ export default function MobileBottomNav({
       badge: cartItemCount,
       onClick: onOpenCart
     },
-    {
-      id: 'account',
-      label: vendor?.phone ? 'Shop' : 'Login',
-      icon: User,
-      active: false,
-      online: Boolean(vendor?.phone),
-      onClick: onOpenVendorAuth
-    }
+    ...(isApk
+      ? [
+          {
+            id: 'account',
+            label: vendor?.phone ? 'Shop' : 'Login',
+            icon: User,
+            active: false,
+            online: Boolean(vendor?.phone),
+            onClick: onOpenVendorAuth
+          }
+        ]
+      : [])
   ];
 
   return (
@@ -61,7 +65,7 @@ export default function MobileBottomNav({
       aria-label="Android Bottom Navigation"
       className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white border-t border-amber-900/15 shadow-[0_-4px_18px_rgba(24,17,15,0.10)] pb-[env(safe-area-inset-bottom)]"
     >
-      <div className={`grid ${isApk ? 'grid-cols-4' : 'grid-cols-5'} h-[66px] max-w-lg mx-auto px-1`}>
+      <div className="grid grid-cols-4 h-[66px] max-w-lg mx-auto px-1">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           return (
