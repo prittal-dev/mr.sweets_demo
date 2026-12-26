@@ -619,7 +619,7 @@ export const showcaseProducts = [
     categorySlug: 'surprise-eggs',
     section: 'Surprise Eggs',
     packing: '1X12X60 PCS',
-    format: 'Bucket / 60 Pcs (2-3 Pcs Light)',
+    format: 'Bucket / 30 Pcs (2-3 Pcs Light)',
     boxMrp: 450,
     unitMrp: '₹15',
     image: '/products/surprise-eggs/double-enjoy-jar/Mr. Sweet Double Enjoy Display.webp'
