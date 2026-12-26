@@ -40,7 +40,9 @@ export default function IconicCatalog({
     let active = true;
     fetchLiveProducts().then((live) => {
       if (active && Array.isArray(live) && live.length > 0) {
-        setProducts(live);
+        const liveIds = new Set(live.map((p) => p.id));
+        const localOnly = showcaseProducts.filter((p) => !liveIds.has(p.id));
+        setProducts([...live, ...localOnly]);
       }
     });
     return () => {

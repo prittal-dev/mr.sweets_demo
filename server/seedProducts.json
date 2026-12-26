@@ -807,5 +807,19 @@
     "unitMrp": "₹5",
     "kcPrice": 95,
     "image": "/products/jellies/micky-pop-jelly-pop/micky pops.webp"
+  },
+  {
+    "id": "jl-64",
+    "srNo": 64,
+    "name": "Mr. Morning (Flavoured Jelly)",
+    "category": "Jellies",
+    "categorySlug": "jellies",
+    "section": "Jellies",
+    "packing": "1X24X40 PCS",
+    "format": "Box / 40 Pcs",
+    "boxMrp": 200,
+    "unitMrp": "₹5",
+    "image": "/products/jellies/mr-morning/WhatsApp Image 2026-12-26 at 15.22.48.jpeg",
+    "description": "Assorted fruit-flavoured jelly in fun toothbrush & paste packs."
   }
 ]
