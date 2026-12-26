@@ -24,26 +24,6 @@ export const showcaseProducts = [
   // 1. CREAM WAFFER
   // =========================================================================
   {
-    id: 'cw-1',
-    srNo: 1,
-    name: 'Jumbo Fun Waffer (4 Flavour)',
-    category: 'Cream Waffer',
-    categorySlug: 'cream-waffer',
-    section: 'Cream Waffer',
-    packing: '1X16X40 PCS',
-    format: 'Jar / 40 Pcs',
-    boxMrp: 200,
-    unitMrp: '₹5',
-    flavors: ['Mango', 'Chocolate', 'Strawberry', 'Orange'],
-    image: '/products/cream-waffer/jumbo-fun-mango/Jumbo Fun Mango Wafer Display.webp',
-    flavorImages: {
-      Mango: '/products/cream-waffer/jumbo-fun-mango/Jumbo Fun Mango Wafer Display.webp',
-      Chocolate: '/products/cream-waffer/jumbo-fun-chococream/Mr Sweet Jumbo Fun Wafer Display.webp',
-      Strawberry: '/products/cream-waffer/jumbo-fun-strawberry/Strawberry Waffer Stick Jar Showcase.webp',
-      Orange: '/products/cream-waffer/jumbo-fun-orange/Jumbo Fun Orange Wafer Display.webp'
-    }
-  },
-  {
     id: 'cw-2-mango',
     srNo: 2,
     name: 'Swiss Waffer (Mango)',
@@ -212,6 +192,26 @@ export const showcaseProducts = [
     kcPrice: 120,
     rate: '72/-',
     image: '/products/waffer-sticks/dairy-roll-milky/daily roll milky.webp'
+  },
+  {
+    id: 'cw-1',
+    srNo: 1,
+    name: 'Jumbo Fun Waffer (4 Flavour)',
+    category: 'Cream Waffer',
+    categorySlug: 'cream-waffer',
+    section: 'Cream Waffer',
+    packing: '1X16X40 PCS',
+    format: 'Jar / 40 Pcs',
+    boxMrp: 200,
+    unitMrp: '₹5',
+    flavors: ['Mango', 'Chocolate', 'Strawberry', 'Orange'],
+    image: '/products/cream-waffer/jumbo-fun-mango/Jumbo Fun Mango Wafer Display.webp',
+    flavorImages: {
+      Mango: '/products/cream-waffer/jumbo-fun-mango/Jumbo Fun Mango Wafer Display.webp',
+      Chocolate: '/products/cream-waffer/jumbo-fun-chococream/Mr Sweet Jumbo Fun Wafer Display.webp',
+      Strawberry: '/products/cream-waffer/jumbo-fun-strawberry/Strawberry Waffer Stick Jar Showcase.webp',
+      Orange: '/products/cream-waffer/jumbo-fun-orange/Jumbo Fun Orange Wafer Display.webp'
+    }
   },
   {
     id: 'ws-9',

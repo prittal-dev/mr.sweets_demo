@@ -40,9 +40,14 @@ export default function IconicCatalog({
     let active = true;
     fetchLiveProducts().then((live) => {
       if (active && Array.isArray(live) && live.length > 0) {
-        const liveIds = new Set(live.map((p) => p.id));
-        const localOnly = showcaseProducts.filter((p) => !liveIds.has(p.id));
-        setProducts([...live, ...localOnly]);
+        const liveById = new Map(live.map((p) => [p.id, p]));
+        const localIds = new Set(showcaseProducts.map((p) => p.id));
+        const mergedLocalOrder = showcaseProducts.map((p) => {
+          const remote = liveById.get(p.id);
+          return remote ? { ...p, ...remote } : p;
+        });
+        const remoteOnly = live.filter((p) => !localIds.has(p.id));
+        setProducts([...mergedLocalOrder, ...remoteOnly]);
       }
     });
     return () => {
