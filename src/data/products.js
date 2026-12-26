@@ -32,7 +32,7 @@ export const showcaseProducts = [
     section: 'Cream Waffer',
     packing: '1X16X40 PCS',
     format: 'Jar / 40 Pcs',
-    boxMrp: 300,
+    boxMrp: 200,
     unitMrp: '₹5',
     flavors: ['Mango', 'Chocolate', 'Strawberry', 'Orange'],
     image: '/products/cream-waffer/jumbo-fun-mango/Jumbo Fun Mango Wafer Display.webp',
