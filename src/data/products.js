@@ -194,9 +194,9 @@ export const showcaseProducts = [
     image: '/products/waffer-sticks/dairy-roll-milky/daily roll milky.webp'
   },
   {
-    id: 'cw-1',
+    id: 'cw-1-mango',
     srNo: 1,
-    name: 'Jumbo Fun Waffer (4 Flavour)',
+    name: 'Jumbo Fun Waffer (Mango)',
     category: 'Cream Waffer',
     categorySlug: 'cream-waffer',
     section: 'Cream Waffer',
@@ -204,14 +204,46 @@ export const showcaseProducts = [
     format: 'Jar / 40 Pcs',
     boxMrp: 200,
     unitMrp: '₹5',
-    flavors: ['Mango', 'Chocolate', 'Strawberry', 'Orange'],
-    image: '/products/cream-waffer/jumbo-fun-mango/Jumbo Fun Mango Wafer Display.webp',
-    flavorImages: {
-      Mango: '/products/cream-waffer/jumbo-fun-mango/Jumbo Fun Mango Wafer Display.webp',
-      Chocolate: '/products/cream-waffer/jumbo-fun-chococream/Mr Sweet Jumbo Fun Wafer Display.webp',
-      Strawberry: '/products/cream-waffer/jumbo-fun-strawberry/Strawberry Waffer Stick Jar Showcase.webp',
-      Orange: '/products/cream-waffer/jumbo-fun-orange/Jumbo Fun Orange Wafer Display.webp'
-    }
+    image: '/products/cream-waffer/jumbo-fun-mango/Jumbo Fun Mango Wafer Display.webp'
+  },
+  {
+    id: 'cw-1-chocolate',
+    srNo: 1.1,
+    name: 'Jumbo Fun Waffer (Chocolate)',
+    category: 'Cream Waffer',
+    categorySlug: 'cream-waffer',
+    section: 'Cream Waffer',
+    packing: '1X16X40 PCS',
+    format: 'Jar / 40 Pcs',
+    boxMrp: 200,
+    unitMrp: '₹5',
+    image: '/products/cream-waffer/jumbo-fun-chococream/Mr Sweet Jumbo Fun Wafer Display.webp'
+  },
+  {
+    id: 'cw-1-strawberry',
+    srNo: 1.2,
+    name: 'Jumbo Fun Waffer (Strawberry)',
+    category: 'Cream Waffer',
+    categorySlug: 'cream-waffer',
+    section: 'Cream Waffer',
+    packing: '1X16X40 PCS',
+    format: 'Jar / 40 Pcs',
+    boxMrp: 200,
+    unitMrp: '₹5',
+    image: '/products/cream-waffer/jumbo-fun-strawberry/Strawberry Waffer Stick Jar Showcase.webp'
+  },
+  {
+    id: 'cw-1-orange',
+    srNo: 1.3,
+    name: 'Jumbo Fun Waffer (Orange)',
+    category: 'Cream Waffer',
+    categorySlug: 'cream-waffer',
+    section: 'Cream Waffer',
+    packing: '1X16X40 PCS',
+    format: 'Jar / 40 Pcs',
+    boxMrp: 200,
+    unitMrp: '₹5',
+    image: '/products/cream-waffer/jumbo-fun-orange/Jumbo Fun Orange Wafer Display.webp'
   },
   {
     id: 'ws-9',
@@ -226,33 +258,6 @@ export const showcaseProducts = [
     unitMrp: '₹5',
     kcPrice: 120,
     image: '/products/waffer-sticks/oorly-3-stick/orle3 stick.webp'
-  },
-  {
-    id: 'ws-10',
-    srNo: 10,
-    name: 'Funstick Jar',
-    category: 'Waffer Sticks',
-    categorySlug: 'waffer-sticks',
-    section: 'Waffer Sticks',
-    packing: '1X24X33 PCS',
-    format: 'Jar / 33 Pcs',
-    boxMrp: 165,
-    unitMrp: '₹5',
-    kcPrice: 125,
-    image: '/products/waffer-sticks/funstick-jar/funstick jar.webp'
-  },
-  {
-    id: 'ws-11',
-    srNo: 11,
-    name: 'Funstick Box',
-    category: 'Waffer Sticks',
-    categorySlug: 'waffer-sticks',
-    section: 'Waffer Sticks',
-    packing: '1X24X60 PCS',
-    format: 'Box / 60 Pcs',
-    boxMrp: 300,
-    unitMrp: '₹5',
-    image: '/products/waffer-sticks/funstick-box/funstick box.webp'
   },
 
   // =========================================================================
@@ -300,7 +305,7 @@ export const showcaseProducts = [
     kcPrice: 240,
     image: '/products/cones/dairy-cone-jar/dairy cone jar.webp'
   },
-  /* [Pending Image] {
+  {
     id: 'cn-15',
     srNo: 15,
     name: 'Kick Cone Box (Small)',
@@ -311,8 +316,8 @@ export const showcaseProducts = [
     format: 'Small Box / 30 Pcs',
     boxMrp: 150,
     unitMrp: '₹5',
-    image: ''
-  }, */
+    image: '/products/cones/kick-cone-box/WhatsApp Image 2026-12-29 at 16.49.53.jpeg'
+  },
   /* [Pending Image] {
     id: 'cn-16',
     srNo: 16,
@@ -340,7 +345,7 @@ export const showcaseProducts = [
     unitMrp: '₹5',
     image: '/products/cones/kick-cone-jar/kick cone jar.webp'
   },
-  /* [Pending Image] {
+  {
     id: 'cn-18',
     srNo: 18,
     name: 'Romeo Cone Box (Small)',
@@ -352,8 +357,8 @@ export const showcaseProducts = [
     boxMrp: 150,
     unitMrp: '₹5',
     kcPrice: 120,
-    image: ''
-  }, */
+    image: '/products/cones/romeo-cone-box/WhatsApp Image 2026-12-29 at 15.27.00.jpeg'
+  },
   /* [Pending Image] {
     id: 'cn-19',
     srNo: 19,
@@ -422,7 +427,7 @@ export const showcaseProducts = [
     categorySlug: 'surprise-eggs',
     section: 'Surprise Eggs',
     packing: '1X16X60 PCS',
-    format: 'Jar / 60 Pcs (Light Toys 2-3 Pcs)',
+    format: 'Jar / 60 Pcs',
     boxMrp: 300,
     unitMrp: '₹5',
     kcPrice: 235,
@@ -436,7 +441,7 @@ export const showcaseProducts = [
     categorySlug: 'surprise-eggs',
     section: 'Surprise Eggs',
     packing: '1X30X30 PCS',
-    format: 'Box / 30 Pcs (Light 1-2 Pcs)',
+    format: 'Box / 30 Pcs',
     boxMrp: 150,
     unitMrp: '₹5',
     image: '/products/surprise-eggs/mr-joe-box/mr joe box.webp'
@@ -457,12 +462,12 @@ export const showcaseProducts = [
   {
     id: 'se-26',
     srNo: 26,
-    name: 'Krispy Toy Box (33 Pcs Box)',
+    name: 'Krispy Toy Box',
     category: 'Surprise Eggs',
     categorySlug: 'surprise-eggs',
     section: 'Surprise Eggs',
     packing: '1X24X33 PCS',
-    format: 'Box / 33 Pcs (1-2 Pcs Light)',
+    format: 'Box / 33 Pcs',
     boxMrp: 165,
     unitMrp: '₹5',
     image: '/products/surprise-eggs/krispy-toy-box/krispy toy box with added text 33 pec box.webp'
@@ -495,28 +500,15 @@ export const showcaseProducts = [
     image: ''
   }, */
   {
-    id: 'se-29',
-    srNo: 29,
-    name: 'Super Heroes Box',
+    id: 'se-30',
+    srNo: 30,
+    name: 'Krispy Toy Small Jar',
     category: 'Surprise Eggs',
     categorySlug: 'surprise-eggs',
     section: 'Surprise Eggs',
     packing: '1X24X33 PCS',
-    format: 'Box / 33 Pcs (Light 1-2 Pcs)',
-    boxMrp: 165,
-    unitMrp: '₹5',
-    image: '/products/surprise-eggs/super-heroes-box/super heros box red.webp'
-  },
-  {
-    id: 'se-30',
-    srNo: 30,
-    name: 'Krispy Toy Jar',
-    category: 'Surprise Eggs',
-    categorySlug: 'surprise-eggs',
-    section: 'Surprise Eggs',
-    packing: '1X16X60 PCS',
-    format: 'Jar / 60 Pcs',
-    boxMrp: 300,
+    format: 'Small Jar / 33 Pcs',
+    boxMrp: 160,
     unitMrp: '₹5',
     image: '/products/surprise-eggs/krispy-toy-jar/krispy toy jar.webp'
   },
@@ -593,7 +585,7 @@ export const showcaseProducts = [
     categorySlug: 'surprise-eggs',
     section: 'Surprise Eggs',
     packing: '1X12X60 PCS',
-    format: 'Bucket / 60 Pcs (Without Light)',
+    format: 'Bucket / 60 Pcs',
     boxMrp: 300,
     unitMrp: '₹5',
     image: '/products/surprise-eggs/junior-joe-plastic-container/Mr. Sweet Junior Joe Egg Display.webp'
@@ -619,7 +611,7 @@ export const showcaseProducts = [
     categorySlug: 'surprise-eggs',
     section: 'Surprise Eggs',
     packing: '1X12X60 PCS',
-    format: 'Bucket / 30 Pcs (2-3 Pcs Light)',
+    format: 'Bucket / 30 Pcs',
     boxMrp: 450,
     unitMrp: '₹15',
     image: '/products/surprise-eggs/double-enjoy-jar/Mr. Sweet Double Enjoy Display.webp'
@@ -646,12 +638,12 @@ export const showcaseProducts = [
     id: 'cw-38b',
     srNo: 38.5,
     name: 'Breaking Wafer Box',
-    category: 'Chocolate Coated Waffers',
-    categorySlug: 'chocolate-waffer',
-    section: 'Chocolate Coated Waffers',
-    packing: '1X18X40 PCS',
-    format: 'Tiffin Container / 40 Pcs',
-    boxMrp: 200,
+    category: 'Molded Wafer',
+    categorySlug: 'molded-wafer',
+    section: 'Molded Wafer',
+    packing: '1X24X30 PCS',
+    format: 'Box / 30 Pcs',
+    boxMrp: 150,
     unitMrp: '₹5',
     image: '/products/chocolate-waffer/breaking-wafer-box/Mr. Sweet BREAKiNG Wafer Showcase.webp'
   },
@@ -965,6 +957,10 @@ export const showcaseProducts = [
     boxMrp: 120,
     unitMrp: '₹5',
     kcPrice: 95,
+    packingOptions: [
+      { label: '24 Pcs', packing: '1X24X24 PCS', format: 'Box / 24 Pcs', boxMrp: 120, kcPrice: 95 },
+      { label: '30 Pcs', packing: '1X24X30 PCS', format: 'Box / 30 Pcs', boxMrp: 150, kcPrice: 120 }
+    ],
     image: '/products/jellies/ice-cream-jelly-pop/ice cream jelly pop.webp'
   },
   {
@@ -979,6 +975,10 @@ export const showcaseProducts = [
     boxMrp: 120,
     unitMrp: '₹5',
     kcPrice: 95,
+    packingOptions: [
+      { label: '24 Pcs', packing: '1X24X24 PCS', format: 'Box / 24 Pcs', boxMrp: 120, kcPrice: 95 },
+      { label: '30 Pcs', packing: '1X24X30 PCS', format: 'Box / 30 Pcs', boxMrp: 150, kcPrice: 120 }
+    ],
     image: '/products/jellies/hunny-bunny-jelly-pop/hunny bunny jelly pop.webp'
   },
   {
@@ -993,6 +993,10 @@ export const showcaseProducts = [
     boxMrp: 120,
     unitMrp: '₹5',
     kcPrice: 95,
+    packingOptions: [
+      { label: '24 Pcs', packing: '1X24X24 PCS', format: 'Box / 24 Pcs', boxMrp: 120, kcPrice: 95 },
+      { label: '30 Pcs', packing: '1X24X30 PCS', format: 'Box / 30 Pcs', boxMrp: 150, kcPrice: 120 }
+    ],
     image: '/products/jellies/cartoon-jelly-pop/cartoon jelly pop.webp'
   },
   {
@@ -1007,6 +1011,10 @@ export const showcaseProducts = [
     boxMrp: 120,
     unitMrp: '₹5',
     kcPrice: 95,
+    packingOptions: [
+      { label: '24 Pcs', packing: '1X24X24 PCS', format: 'Box / 24 Pcs', boxMrp: 120, kcPrice: 95 },
+      { label: '30 Pcs', packing: '1X24X30 PCS', format: 'Box / 30 Pcs', boxMrp: 150, kcPrice: 120 }
+    ],
     image: '/products/jellies/micky-pop-jelly-pop/micky pops.webp'
   },
   {

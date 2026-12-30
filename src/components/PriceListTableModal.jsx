@@ -43,6 +43,7 @@ export default function PriceListTableModal({ isOpen, onClose, onEnquire }) {
     'Waffer Sticks',
     'Cones',
     'Surprise Eggs',
+    'Molded Wafer',
     'Chocolate Coated Waffers',
     'Caramel + Chocolate Coated Waffers',
     'Chewing Gum',

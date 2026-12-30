@@ -13,11 +13,18 @@ export default function ProductQuickViewModal({ product, onClose, onOpenInquire,
     return p.activeFlavor || (p.flavorImages ? ((p.flavors && p.flavors[0]) || Object.keys(p.flavorImages)[0]) : '');
   };
 
+  const getInitialPacking = (p) => {
+    if (!p?.packingOptions?.length) return null;
+    return p.activePacking || p.packingOptions[0];
+  };
+
   const [selectedFlavor, setSelectedFlavor] = useState(getInitialFlavor(product));
+  const [selectedPacking, setSelectedPacking] = useState(getInitialPacking(product));
 
   useEffect(() => {
     if (product) {
       setSelectedFlavor(getInitialFlavor(product));
+      setSelectedPacking(getInitialPacking(product));
       lockBodyScroll();
       return () => {
         unlockBodyScroll();
@@ -130,47 +137,80 @@ export default function ProductQuickViewModal({ product, onClose, onOpenInquire,
                 </p>
 
                 {/* Packaging & Pricing Matrix */}
-                {(product.packing || product.boxMrp) && (
-                  <div className="grid grid-cols-2 gap-2.5 mb-3.5">
-                    {/* Box / Jar MRP Card */}
-                    {product.boxMrp && (
-                      <div className="bg-[#FAF6EE] border border-amber-900/10 rounded-2xl p-3 flex flex-col justify-between">
-                        <div className="flex items-center justify-between text-[10px] font-outfit font-extrabold uppercase tracking-wider text-gray-500 mb-0.5">
-                          <span>Box / Jar MRP</span>
-                          <Tag className="w-3.5 h-3.5 text-[#8B001D]" />
-                        </div>
-                        <div className="flex items-baseline gap-1.5">
-                          <span className="text-2xl font-outfit font-black text-[#8B001D]">
-                            ₹{product.boxMrp}
-                          </span>
-                          {product.unitMrp && (
-                            <span className="text-xs font-outfit font-bold text-gray-600">
-                              ({product.unitMrp}/pc)
+                {(() => {
+                  const activeBoxMrp = selectedPacking?.boxMrp || product.boxMrp;
+                  const activePacking = selectedPacking?.packing || product.packing;
+                  const activeFormat = selectedPacking?.format || product.format;
+                  return (activePacking || activeBoxMrp) ? (
+                    <div className="grid grid-cols-2 gap-2.5 mb-3.5">
+                      {/* Box / Jar MRP Card */}
+                      {activeBoxMrp && (
+                        <div className="bg-[#FAF6EE] border border-amber-900/10 rounded-2xl p-3 flex flex-col justify-between">
+                          <div className="flex items-center justify-between text-[10px] font-outfit font-extrabold uppercase tracking-wider text-gray-500 mb-0.5">
+                            <span>Box / Jar MRP</span>
+                            <Tag className="w-3.5 h-3.5 text-[#8B001D]" />
+                          </div>
+                          <div className="flex items-baseline gap-1.5">
+                            <span className="text-2xl font-outfit font-black text-[#8B001D]">
+                              ₹{activeBoxMrp}
                             </span>
-                          )}
+                            {product.unitMrp && (
+                              <span className="text-xs font-outfit font-bold text-gray-600">
+                                ({product.unitMrp}/pc)
+                              </span>
+                            )}
+                          </div>
                         </div>
-                      </div>
-                    )}
+                      )}
 
-                    {/* Packaging Specification Card */}
-                    {product.packing && (
-                      <div className="bg-[#FAF6EE] border border-amber-900/10 rounded-2xl p-3 flex flex-col justify-between">
-                        <div className="flex items-center justify-between text-[10px] font-outfit font-extrabold uppercase tracking-wider text-gray-500 mb-0.5">
-                          <span>Packaging</span>
-                          <Package className="w-3.5 h-3.5 text-gray-600" />
-                        </div>
-                        <div>
-                          <span className="text-xs sm:text-sm font-outfit font-black text-[#18110F] block leading-tight">
-                            {product.packing}
-                          </span>
-                          {product.format && (
-                            <span className="text-[11px] font-outfit font-semibold text-gray-500 block mt-0.5 truncate">
-                              {product.format}
+                      {/* Packaging Specification Card */}
+                      {activePacking && (
+                        <div className="bg-[#FAF6EE] border border-amber-900/10 rounded-2xl p-3 flex flex-col justify-between">
+                          <div className="flex items-center justify-between text-[10px] font-outfit font-extrabold uppercase tracking-wider text-gray-500 mb-0.5">
+                            <span>Packaging</span>
+                            <Package className="w-3.5 h-3.5 text-gray-600" />
+                          </div>
+                          <div>
+                            <span className="text-xs sm:text-sm font-outfit font-black text-[#18110F] block leading-tight">
+                              {activePacking}
                             </span>
-                          )}
+                            {activeFormat && (
+                              <span className="text-[11px] font-outfit font-semibold text-gray-500 block mt-0.5 truncate">
+                                {activeFormat}
+                              </span>
+                            )}
+                          </div>
                         </div>
-                      </div>
-                    )}
+                      )}
+                    </div>
+                  ) : null;
+                })()}
+
+                {/* Packing Options Selection Pills */}
+                {product.packingOptions && product.packingOptions.length > 0 && (
+                  <div className="mb-4 p-3 rounded-2xl bg-[#FAF6EE] border border-amber-900/10">
+                    <span className="block text-[10.5px] font-outfit font-extrabold uppercase tracking-wider text-gray-600 mb-1.5">
+                      Packing Options Available:
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {product.packingOptions.map((opt) => {
+                        const isSelected = selectedPacking?.label === opt.label;
+                        return (
+                          <button
+                            key={opt.label}
+                            type="button"
+                            onClick={() => setSelectedPacking(opt)}
+                            className={`px-3 py-1 rounded-full text-xs font-outfit font-bold transition-all cursor-pointer ${
+                              isSelected
+                                ? 'bg-[#8B001D] text-white shadow-xs scale-105'
+                                : 'bg-white hover:bg-[#FAF4EA] text-[#8B001D] border border-amber-900/15'
+                            }`}
+                          >
+                            {opt.label} — ₹{opt.boxMrp}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 )}
 
@@ -231,13 +271,20 @@ export default function ProductQuickViewModal({ product, onClose, onOpenInquire,
               <div className="pt-3 border-t border-gray-100 flex flex-col sm:flex-row gap-2.5">
                 <button
                   onClick={() => {
-                    const cartItemId = selectedFlavor ? `${product.id}__${selectedFlavor}` : product.id;
+                    const packLabel = selectedPacking?.label;
+                    const cartItemId = [product.id, selectedFlavor, packLabel].filter(Boolean).join('__');
+                    const nameParts = [selectedFlavor, packLabel].filter(Boolean);
                     const itemPayload = {
                       ...product,
                       id: cartItemId,
                       image: (product.flavorImages && selectedFlavor && product.flavorImages[selectedFlavor]) || product.image,
+                      packing: selectedPacking?.packing || product.packing,
+                      format: selectedPacking?.format || product.format,
+                      boxMrp: selectedPacking?.boxMrp || product.boxMrp,
+                      kcPrice: selectedPacking?.kcPrice || product.kcPrice,
                       selectedFlavor: selectedFlavor || undefined,
-                      name: selectedFlavor ? `${product.name} (${selectedFlavor})` : product.name
+                      selectedPacking: packLabel || undefined,
+                      name: nameParts.length ? `${product.name} (${nameParts.join(' · ')})` : product.name
                     };
                     if (onAddToCart) onAddToCart(itemPayload);
                     onClose();
@@ -245,7 +292,7 @@ export default function ProductQuickViewModal({ product, onClose, onOpenInquire,
                   className="flex-1 py-3 px-4 rounded-full text-xs font-outfit font-black uppercase tracking-wider transition-all bg-[#8B001D] hover:bg-[#720617] text-white shadow-md active:scale-98 cursor-pointer flex items-center justify-center gap-2"
                 >
                   <ShoppingBag className="w-4 h-4 text-amber-300" />
-                  <span>Add Box (₹{product.boxMrp || product.kcPrice || 150})</span>
+                  <span>Add Box (₹{selectedPacking?.boxMrp || product.boxMrp || product.kcPrice || 150})</span>
                 </button>
                 <button
                   onClick={() => {

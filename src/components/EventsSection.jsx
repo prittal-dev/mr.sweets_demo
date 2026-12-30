@@ -10,6 +10,7 @@ import {
   Phone
 } from 'lucide-react';
 import { lockBodyScroll, unlockBodyScroll } from '../utils/scrollLock';
+import { getProductImage, handleImageError } from '../utils/imageUrl';
 
 export default function EventsSection({ onOpenInquire }) {
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(null);
@@ -107,6 +108,114 @@ export default function EventsSection({ onOpenInquire }) {
       caption: 'Private consultation table for state super-stockists and retail chain suppliers.',
       location: 'Executive Consultation',
       tag: 'Dealer Strategy'
+    },
+    {
+      id: 8,
+      src: '/event/WhatsApp Image 2026-12-29 at 17.25.49.jpeg',
+      category: 'meetings',
+      title: 'Distributor Table & Crazy Eye Mask Showcase',
+      caption: 'Buyers reviewing Crazy Eye Mask, Mr. Joe, and Magic Pops range at the Mr. Sweet pavilion.',
+      location: 'Mr. Sweet Trade Booth',
+      tag: 'B2B Meeting'
+    },
+    {
+      id: 9,
+      src: '/event/WhatsApp Image 2026-12-29 at 17.25.49 (1).jpeg',
+      category: 'team',
+      title: 'Mr. Sweet Leadership & Trade Partners at Stall 2F-02E',
+      caption: 'Exhibition team and visiting partners in front of the Brawo, NutyMax, and Swiss Wafer display wall.',
+      location: 'Stall No. 2F-02E',
+      tag: 'Leadership'
+    },
+    {
+      id: 10,
+      src: '/event/WhatsApp Image 2026-12-29 at 17.25.49 (2).jpeg',
+      category: 'team',
+      title: 'Swiss Wafer & Magic Pops Pavilion Meet',
+      caption: 'Trade partner meet alongside our Swiss Wafer Big Balti and Magic Pops showcase.',
+      location: 'Exhibition Pavilion',
+      tag: 'Trade Partner'
+    },
+    {
+      id: 11,
+      src: '/event/WhatsApp Image 2026-12-29 at 17.25.50.jpeg',
+      category: 'team',
+      title: 'Hall 2 Confectionery Expo Connect',
+      caption: 'Networking with wholesale distributors in Hall 2 at the Brawo & NutyMax showcase.',
+      location: 'Hall 2 Convention Centre',
+      tag: 'Expo Connect'
+    },
+    {
+      id: 12,
+      src: '/event/WhatsApp Image 2026-12-29 at 17.25.50 (1).jpeg',
+      category: 'stall',
+      title: 'Dairy Cone & Gold Coin Trade Display',
+      caption: 'Distributors with Dairy Cone jars and Kick chocolate range at the Mr. Sweet booth.',
+      location: 'Mr. Sweet Pavilion',
+      tag: 'Product Showcase'
+    },
+    {
+      id: 13,
+      src: '/event/WhatsApp Image 2026-12-29 at 17.25.50 (2).jpeg',
+      category: 'meetings',
+      title: 'Mr. Joe Surprise Eggs Order Discussion',
+      caption: 'Live wholesale catalog walkthrough and order booking for Mr. Joe Surprise Eggs.',
+      location: 'B2B Order Desk',
+      tag: 'Order Desk'
+    },
+    {
+      id: 14,
+      src: '/event/WhatsApp Image 2026-12-29 at 17.25.50 (3).jpeg',
+      category: 'team',
+      title: 'Choco Owl & Crazy Lips Partner Meet',
+      caption: 'Visiting trade buyers at the Choco Owl and New Crazy Lips exhibition backdrop.',
+      location: 'Exhibition Booth',
+      tag: 'Trade Meet'
+    },
+    {
+      id: 15,
+      src: '/event/WhatsApp Image 2026-12-29 at 17.25.51.jpeg',
+      category: 'meetings',
+      title: 'Daily Rolls & Choco Owl B2B Consultation',
+      caption: 'One-on-one wholesale consultation featuring Daily Rolls and Choco Owl assortments.',
+      location: 'B2B Consultation Table',
+      tag: 'Wholesale Meet'
+    },
+    {
+      id: 16,
+      src: '/event/WhatsApp Image 2026-12-29 at 17.25.51 (1).jpeg',
+      category: 'meetings',
+      title: 'Gold Coin, Dairy Cone & Choco Owl Deal Desk',
+      caption: 'Regional stockists reviewing Gold Coin jars, Dairy Cones, and Choco Owl master cartons.',
+      location: 'Trade Deal Desk',
+      tag: 'B2B Meeting'
+    },
+    {
+      id: 17,
+      src: '/event/WhatsApp Image 2026-12-29 at 17.25.51 (2).jpeg',
+      category: 'team',
+      title: 'Team & Distributor Celebration at the Expo',
+      caption: 'Celebrating successful Pan-India distributor partnerships at the Mr. Sweet pavilion.',
+      location: 'Mr. Sweet Pavilion',
+      tag: 'Partnership'
+    },
+    {
+      id: 18,
+      src: '/event/WhatsApp Image 2026-12-29 at 17.25.52.jpeg',
+      category: 'stall',
+      title: 'Confectionery Wall & Distributor Group',
+      caption: 'Trade partners in front of our full Surprise Eggs, Dairy Cone, and Romeo Cone wall.',
+      location: 'Exhibition Stall',
+      tag: 'Pavilion Wall'
+    },
+    {
+      id: 19,
+      src: '/event/WhatsApp Image 2026-12-29 at 17.25.52 (2).jpeg',
+      category: 'team',
+      title: 'Expo Hall Leadership & Visitor Meet',
+      caption: 'Mr. Sweet leadership welcoming industry visitors on the exhibition floor.',
+      location: 'Hall 2 Expo Floor',
+      tag: 'Leadership'
     }
   ];
 
@@ -242,7 +351,7 @@ export default function EventsSection({ onOpenInquire }) {
             {/* Category Filter Pills */}
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 shrink-0">
               {[
-                { id: 'all', label: 'All Photos (7)' },
+                { id: 'all', label: `All Photos (${eventGallery.length})` },
                 { id: 'stall', label: 'Pavilion Stalls' },
                 { id: 'meetings', label: 'B2B Meetings' },
                 { id: 'team', label: 'Leadership' }
@@ -273,8 +382,9 @@ export default function EventsSection({ onOpenInquire }) {
               >
                 <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] md:aspect-[2.4/1] min-h-[220px] max-h-[440px] overflow-hidden bg-slate-900">
                   <img
-                    src={eventGallery[0].src}
+                    src={getProductImage(eventGallery[0].src)}
                     alt={eventGallery[0].title}
+                    onError={(e) => handleImageError(e, eventGallery[0].src)}
                     loading="lazy"
                     className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                   />
@@ -310,8 +420,9 @@ export default function EventsSection({ onOpenInquire }) {
                       {/* Image Container with Consistent Aspect Ratio */}
                       <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-900 shrink-0">
                         <img
-                          src={photo.src}
+                          src={getProductImage(photo.src)}
                           alt={photo.title}
+                          onError={(e) => handleImageError(e, photo.src)}
                           loading="lazy"
                           className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108"
                         />
@@ -346,8 +457,9 @@ export default function EventsSection({ onOpenInquire }) {
                   >
                     <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-900 shrink-0">
                       <img
-                        src={photo.src}
+                        src={getProductImage(photo.src)}
                         alt={photo.title}
+                        onError={(e) => handleImageError(e, photo.src)}
                         loading="lazy"
                         className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108"
                       />
@@ -441,8 +553,9 @@ export default function EventsSection({ onOpenInquire }) {
             {/* Main Photo View */}
             <div className="relative flex-grow flex items-center justify-center bg-black/50 overflow-hidden min-h-[300px]">
               <img
-                src={eventGallery[selectedPhotoIndex].src}
+                src={getProductImage(eventGallery[selectedPhotoIndex].src)}
                 alt={eventGallery[selectedPhotoIndex].title}
+                onError={(e) => handleImageError(e, eventGallery[selectedPhotoIndex].src)}
                 className="max-h-[68vh] max-w-full object-contain mx-auto"
               />
 

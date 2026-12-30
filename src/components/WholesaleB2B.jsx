@@ -61,7 +61,7 @@ export default function WholesaleB2B({ onDownloadCatalog, onRequestB2BQuote }) {
       desc: 'Finished master boxes are stored in an 18°C temperature and 50% relative humidity controlled warehouse before being dispatched via temperature-regulated logistics across Pan-India retail partners.',
       highlights: ['18°C / 50% RH Controlled Hub', 'Automated Robot Palletizing', 'Real-Time QR Batch Tracking'],
       mediaType: 'image',
-      image: '/products/surprise-eggs/super-heroes-box/super heros box red.webp'
+      image: '/products/surprise-eggs/mr-joe-box/mr joe box.webp'
     }
   ];
 

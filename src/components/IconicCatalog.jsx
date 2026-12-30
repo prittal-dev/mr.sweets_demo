@@ -13,6 +13,7 @@ const FILTER_TABS = [
   { id: 'cones', label: 'CONES' },
   { id: 'surprise-eggs', label: 'SURPRISE EGGS' },
   { id: 'chocolate-waffer', label: 'CHOCOLATE COATED WAFFERS' },
+  { id: 'molded-wafer', label: 'MOLDED WAFER' },
   { id: 'caramel-waffers', label: 'CARAMEL + CHOCOLATE COATED WAFFERS' },
   { id: 'chewing-gum', label: 'CHEWING GUM' },
   { id: 'candies-toffee', label: 'CANDIES & TOFFEE' },
@@ -34,6 +35,7 @@ export default function IconicCatalog({
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(16);
   const [selectedFlavors, setSelectedFlavors] = useState({});
+  const [selectedPackings, setSelectedPackings] = useState({});
   const [products, setProducts] = useState(showcaseProducts);
 
   useEffect(() => {
@@ -41,13 +43,11 @@ export default function IconicCatalog({
     fetchLiveProducts().then((live) => {
       if (active && Array.isArray(live) && live.length > 0) {
         const liveById = new Map(live.map((p) => [p.id, p]));
-        const localIds = new Set(showcaseProducts.map((p) => p.id));
         const mergedLocalOrder = showcaseProducts.map((p) => {
           const remote = liveById.get(p.id);
-          return remote ? { ...p, ...remote } : p;
+          return remote ? { ...remote, ...p } : p;
         });
-        const remoteOnly = live.filter((p) => !localIds.has(p.id));
-        setProducts([...mergedLocalOrder, ...remoteOnly]);
+        setProducts(mergedLocalOrder);
       }
     });
     return () => {
@@ -81,7 +81,7 @@ export default function IconicCatalog({
     const slug = product.categorySlug || '';
     if (slug === 'cones') return 'bg-[#FFF8EE]';
     if (slug === 'waffer-sticks' || slug === 'cream-waffer') return 'bg-[#F2F7FC]';
-    if (slug === 'chocolate-waffer' || slug === 'caramel-waffers') return 'bg-[#FDF4EE]';
+    if (slug === 'chocolate-waffer' || slug === 'caramel-waffers' || slug === 'molded-wafer') return 'bg-[#FDF4EE]';
     if (slug === 'jellies') return 'bg-[#F2FAF4]';
     if (slug === 'chewing-gum') return 'bg-[#F8F4FD]';
     return 'bg-[#FAF6EE]';
@@ -225,6 +225,13 @@ export default function IconicCatalog({
               const bgTint = getProductCardBg(p);
               const cardImage = getCardImage(p);
               const activeFlavor = selectedFlavors[p.id] || (p.flavorImages ? ((p.flavors && p.flavors[0]) || Object.keys(p.flavorImages)[0]) : '');
+              const activePacking = p.packingOptions?.length
+                ? (selectedPackings[p.id] || p.packingOptions[0])
+                : null;
+              const effectiveFormat = activePacking?.format || p.format;
+              const effectivePacking = activePacking?.packing || p.packing;
+              const effectiveBoxMrp = activePacking?.boxMrp || p.boxMrp;
+              const effectiveKcPrice = activePacking?.kcPrice || p.kcPrice;
 
               return (
                 <motion.div
@@ -234,7 +241,18 @@ export default function IconicCatalog({
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25 }}
                   onClick={() => {
-                    if (onQuickView) onQuickView({ ...p, activeFlavor, displayImage: cardImage });
+                    if (onQuickView) {
+                      onQuickView({
+                        ...p,
+                        activeFlavor,
+                        activePacking,
+                        packing: effectivePacking,
+                        format: effectiveFormat,
+                        boxMrp: effectiveBoxMrp,
+                        kcPrice: effectiveKcPrice,
+                        displayImage: cardImage
+                      });
+                    }
                   }}
                   className="group relative rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden border border-amber-900/10 bg-white shadow-xs sm:shadow-soft hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between cursor-pointer"
                 >
@@ -328,20 +346,60 @@ export default function IconicCatalog({
                           </div>
                         </div>
                       )}
+                      {/* Packing Options Pills (if product has multiple packing options) */}
+                      {p.packingOptions && p.packingOptions.length > 0 && (
+                        <div className="mt-1.5 sm:mt-2.5 pt-1.5 sm:pt-2 border-t border-amber-900/10">
+                          <span className="block text-[8px] sm:text-[9.5px] font-outfit font-extrabold uppercase tracking-wider text-gray-500 mb-1">
+                            Packing Options:
+                          </span>
+                          <div className="flex flex-wrap gap-1">
+                            {p.packingOptions.map((opt) => {
+                              const isSelected = activePacking?.label === opt.label;
+                              return (
+                                <button
+                                  key={opt.label}
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setSelectedPackings((prev) => ({
+                                      ...prev,
+                                      [p.id]: opt
+                                    }));
+                                  }}
+                                  className={`text-[8px] sm:text-[9.5px] font-outfit font-bold px-1.5 sm:px-2 py-0.5 rounded transition-all cursor-pointer ${
+                                    isSelected
+                                      ? 'bg-[#8B001D] text-white shadow-xs'
+                                      : 'bg-[#FAF4EB] hover:bg-[#F2E6D5] text-[#8B001D] border border-amber-900/10'
+                                  }`}
+                                >
+                                  {opt.label} (₹{opt.boxMrp})
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
                     </div>
 
                     {/* Wholesale Box Price + Action Buttons */}
                     {(() => {
                       const chosenFlavor = activeFlavor;
-                      const cartItemId = chosenFlavor ? `${p.id}__${chosenFlavor}` : p.id;
-                      const inCart = cartItems.find((c) => c.id === cartItemId || c.id === p.id);
-                      const boxPrice = p.boxMrp || p.kcPrice || 150;
+                      const chosenPackLabel = activePacking?.label;
+                      const cartItemId = [p.id, chosenFlavor, chosenPackLabel].filter(Boolean).join('__');
+                      const inCart = cartItems.find((c) => c.id === cartItemId || (!chosenFlavor && !chosenPackLabel && c.id === p.id));
+                      const boxPrice = effectiveBoxMrp || effectiveKcPrice || 150;
+                      const nameParts = [chosenFlavor, chosenPackLabel].filter(Boolean);
                       const productPayload = {
                         ...p,
                         id: cartItemId,
                         image: cardImage,
+                        packing: effectivePacking,
+                        format: effectiveFormat,
+                        boxMrp: effectiveBoxMrp,
+                        kcPrice: effectiveKcPrice,
                         selectedFlavor: chosenFlavor || undefined,
-                        name: chosenFlavor ? `${p.name} (${chosenFlavor})` : p.name
+                        selectedPacking: chosenPackLabel || undefined,
+                        name: nameParts.length ? `${p.name} (${nameParts.join(' · ')})` : p.name
                       };
 
                       return (
@@ -349,7 +407,7 @@ export default function IconicCatalog({
                           <div className="flex items-center justify-between text-[11px] sm:text-xs font-outfit">
                             <span className="text-gray-600 font-semibold truncate">
                               {p.unitMrp ? `${p.unitMrp}/pc · ` : ''}
-                              {p.format || 'Master Box'}
+                              {effectiveFormat || 'Master Box'}
                             </span>
                             <span className="font-black text-[#8B001D] text-xs sm:text-sm shrink-0">
                               ₹{boxPrice}/box
